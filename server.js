@@ -108,26 +108,51 @@ async function createSession(userId, res) {
   res.cookie(COOKIE_NAME, token, cookieOptions());
 }
 
+
 async function requireUser(req, res, next) {
   try {
     const token = parseCookies(req.headers.cookie || '')[COOKIE_NAME];
-    if (!token || token.length > 200) return res.status(401).json({ error: 'Inicia sesión para continuar.' });
+
+    if (!token || token.length > 200) {
+      return res.status(401).json({ error: 'Inicia sesión para continuar.' });
+    }
+
     const result = await pool.query(
-      `SELECT u.id_usuario, u.nombre, u.correo
+      `SELECT u.id_usuario, u.nombre, u.correo, u.rol
        FROM public.usuario_sesion_ecodata s
        JOIN public.usuario_ecodata u ON u.id_usuario = s.id_usuario
-       WHERE s.token_hash = $1 AND s.expira_en > NOW() AND u.activo = TRUE
+       WHERE s.token_hash = $1
+         AND s.expira_en > NOW()
+         AND u.activo = TRUE
        LIMIT 1`,
       [hashToken(token)]
     );
-    if (!result.rowCount) return res.status(401).json({ error: 'La sesión expiró. Inicia sesión nuevamente.' });
+
+    if (!result.rowCount) {
+      return res.status(401).json({
+        error: 'La sesión expiró. Inicia sesión nuevamente.'
+      });
+    }
+
     req.user = result.rows[0];
     req.sessionTokenHash = hashToken(token);
     next();
+
   } catch (err) {
     next(err);
   }
 }
+
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.rol !== 'admin') {
+    return res.status(403).json({
+      error: 'No tienes permisos para realizar esta acción.'
+    });
+  }
+
+  next();
+}
+
 
 function parsePositiveInt(value) {
   if (!/^\d+$/.test(String(value || ''))) return null;
@@ -243,42 +268,193 @@ app.get('/api/comparar', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
+
 app.post('/api/auth/registro', authLimiter, async (req, res, next) => {
   const nombre = String(req.body?.nombre || '').trim();
   const correo = String(req.body?.correo || '').trim().toLowerCase();
   const contrasena = String(req.body?.contrasena || '');
-  if (nombre.length < 2 || nombre.length > 120) return res.status(400).json({ error: 'Escribe un nombre de entre 2 y 120 caracteres.' });
-  if (correo.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return res.status(400).json({ error: 'Escribe un correo electrónico válido.' });
-  if (contrasena.length < 10 || contrasena.length > 128) return res.status(400).json({ error: 'La contraseña debe tener entre 10 y 128 caracteres.' });
+  const motivo = String(req.body?.motivo || '').trim();
+
+  if (nombre.length < 2 || nombre.length > 120) {
+    return res.status(400).json({
+      error: 'Escribe un nombre de entre 2 y 120 caracteres.'
+    });
+  }
+
+  if (correo.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    return res.status(400).json({
+      error: 'Escribe un correo electrónico válido.'
+    });
+  }
+
+  if (contrasena.length < 10 || contrasena.length > 128) {
+    return res.status(400).json({
+      error: 'La contraseña debe tener entre 10 y 128 caracteres.'
+    });
+  }
+
+  if (motivo.length < 10 || motivo.length > 1000) {
+    return res.status(400).json({
+      error: 'Explica el motivo de tu solicitud (entre 10 y 1000 caracteres).'
+    });
+  }
+
   try {
+    const existente = await pool.query(
+      `SELECT 1
+       FROM public.usuario_ecodata
+       WHERE LOWER(correo) = $1
+       LIMIT 1`,
+      [correo]
+    );
+
+    if (existente.rowCount) {
+      return res.status(409).json({
+        error: 'Este correo ya tiene una cuenta registrada.'
+      });
+    }
+
     const passwordHash = await createPasswordHash(contrasena);
-    const client = await pool.connect();
-    let user;
-    try {
-      await client.query('BEGIN');
-      const inserted = await client.query(
-        `INSERT INTO public.usuario_ecodata (nombre, correo, password_hash)
-         VALUES ($1, $2, $3)
-         RETURNING id_usuario, nombre, correo`,
-        [nombre, correo, passwordHash]
-      );
-      user = inserted.rows[0];
-      const token = crypto.randomBytes(32).toString('base64url');
-      const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-      await client.query(
-        'INSERT INTO public.usuario_sesion_ecodata (id_usuario, token_hash, expira_en) VALUES ($1, $2, $3)',
-        [user.id_usuario, hashToken(token), expiresAt]
-      );
-      await client.query('COMMIT');
-      res.cookie(COOKIE_NAME, token, cookieOptions());
-    } catch (err) {
-      await client.query('ROLLBACK').catch(() => {});
-      if (err.code === '23505') return res.status(409).json({ error: 'Ya existe una cuenta con ese correo electrónico.' });
-      throw err;
-    } finally { client.release(); }
-    res.status(201).json({ user });
-  } catch (err) { next(err); }
+
+    const solicitud = await pool.query(
+      `INSERT INTO public.solicitud_acceso
+        (nombre, correo, motivo, password_hash)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id_solicitud, nombre, correo, estado, fecha_solicitud`,
+      [nombre, correo, motivo, passwordHash]
+    );
+
+    res.status(201).json({
+      message: 'Tu solicitud fue enviada. El administrador debe aprobarla antes de que puedas iniciar sesión.',
+      solicitud: solicitud.rows[0]
+    });
+
+  } catch (err) {
+    if (err.code === '23505') {
+      return res.status(409).json({
+        error: 'Ya existe una solicitud pendiente para este correo.'
+      });
+    }
+
+    next(err);
+  }
 });
+
+// ============================================
+// ADMINISTRACION DE SOLICITUDES DE ACCESO
+// ============================================
+
+// Consultar solicitudes pendientes (solo administrador)
+app.get('/api/admin/solicitudes', requireUser, requireAdmin, async (req, res, next) => {
+  try {
+    const result = await pool.query(
+      `SELECT id_solicitud, nombre, correo, motivo, estado, fecha_solicitud
+       FROM public.solicitud_acceso
+       WHERE estado = 'pendiente'
+       ORDER BY fecha_solicitud ASC`
+    );
+
+    res.json({ solicitudes: result.rows });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Aprobar o rechazar una solicitud
+app.patch('/api/admin/solicitudes/:id', requireUser, requireAdmin, async (req, res, next) => {
+  const id = parsePositiveInt(req.params.id);
+  const decision = String(req.body?.decision || '').trim().toLowerCase();
+  const observaciones = String(req.body?.observaciones || '').trim();
+
+  if (!id) {
+    return res.status(400).json({ error: 'Identificador de solicitud no válido.' });
+  }
+
+  if (!['aprobada', 'rechazada'].includes(decision)) {
+    return res.status(400).json({ error: 'La decisión debe ser aprobada o rechazada.' });
+  }
+
+  if (observaciones.length > 1000) {
+    return res.status(400).json({ error: 'Las observaciones no pueden superar 1000 caracteres.' });
+  }
+
+  const client = await pool.connect();
+
+  try {
+    await client.query('BEGIN');
+
+    const consulta = await client.query(
+      `SELECT id_solicitud, nombre, correo, password_hash, estado
+       FROM public.solicitud_acceso
+       WHERE id_solicitud = $1
+       FOR UPDATE`,
+      [id]
+    );
+
+    if (!consulta.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'Solicitud no encontrada.' });
+    }
+
+    const solicitud = consulta.rows[0];
+
+    if (solicitud.estado !== 'pendiente') {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: 'Esta solicitud ya fue revisada.' });
+    }
+
+    if (decision === 'aprobada') {
+      const existente = await client.query(
+        `SELECT 1
+         FROM public.usuario_ecodata
+         WHERE LOWER(correo) = LOWER($1)
+         LIMIT 1`,
+        [solicitud.correo]
+      );
+
+      if (existente.rowCount) {
+        await client.query('ROLLBACK');
+        return res.status(409).json({
+          error: 'Ya existe una cuenta registrada con ese correo.'
+        });
+      }
+
+      await client.query(
+        `INSERT INTO public.usuario_ecodata
+          (nombre, correo, password_hash, activo, rol)
+         VALUES ($1, $2, $3, TRUE, 'capturista')`,
+        [solicitud.nombre, solicitud.correo, solicitud.password_hash]
+      );
+    }
+
+    await client.query(
+      `UPDATE public.solicitud_acceso
+       SET estado = $1,
+           revisado_por = $2,
+           fecha_revision = NOW(),
+           observaciones = $3
+       WHERE id_solicitud = $4`,
+      [decision, req.user.id_usuario, observaciones || null, id]
+    );
+
+    await client.query('COMMIT');
+
+    res.json({
+      message: decision === 'aprobada'
+        ? 'Solicitud aprobada. El usuario ya puede iniciar sesión.'
+        : 'Solicitud rechazada.',
+      id_solicitud: id,
+      estado: decision
+    });
+
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(err);
+  } finally {
+    client.release();
+  }
+});
+
 
 app.post('/api/auth/login', authLimiter, async (req, res, next) => {
   const correo = String(req.body?.correo || '').trim().toLowerCase();

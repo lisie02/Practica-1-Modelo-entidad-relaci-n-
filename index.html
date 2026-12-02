@@ -18,6 +18,17 @@
     .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.about-box{background:linear-gradient(145deg,#f3e5e8,#f2eee4);padding:32px;border-radius:24px}.about-box h3{color:var(--wine);font-size:1.35rem;margin:0 0 9px}.about-box p{color:#67585d;margin:0}.about-points{display:grid;gap:12px}.about-point{display:flex;gap:12px;align-items:start}.about-point span{width:32px;height:32px;background:var(--sage-soft);border-radius:10px;display:grid;place-items:center;flex:none}.about-point strong{display:block;color:var(--wine)}.about-point p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
     footer{background:var(--wine-dark);color:#f6e9ec;padding:35px 24px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-inner p{margin:4px 0;color:#d9c1c9;font-size:.85rem}.footer-note{max-width:520px;text-align:right;font-size:.8rem;color:#d9c1c9}
     .modal-backdrop{position:fixed;inset:0;background:rgba(30,15,20,.55);z-index:50;display:none;place-items:center;padding:18px;overflow:auto}.modal-backdrop.open{display:grid}.modal{width:min(100%,500px);background:var(--paper);border-radius:23px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.2);position:relative;max-height:92vh;overflow:auto}.modal.wide{width:min(100%,850px)}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:19px}.modal-head h2{color:var(--wine);margin:0;font-size:1.55rem;letter-spacing:-.03em}.modal-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.auth-tabs{display:flex;gap:7px;padding:5px;background:#f2ece7;border-radius:12px;margin-bottom:19px}.auth-tab{flex:1;border:0;background:transparent;border-radius:9px;padding:9px;cursor:pointer;color:var(--muted);font-weight:750}.auth-tab.active{background:white;color:var(--wine);box-shadow:0 2px 8px rgba(40,20,25,.06)}.auth-form{display:grid;gap:13px}.auth-form label{display:block;font-size:.8rem;font-weight:750;color:#5e4c52;margin-bottom:6px}.auth-form button{margin-top:5px}.form-help{font-size:.78rem;color:var(--muted);margin:0}.form-message{display:none;padding:10px 12px;border-radius:10px;font-size:.84rem}.form-message.show{display:block}.form-message.error{background:#f8e8e6;color:#9a3935}.form-message.success{background:#e7f1e8;color:#376647}.detail-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}.detail-cell{background:#f7f2ec;padding:13px;border-radius:12px}.detail-cell small{display:block;color:var(--muted)}.detail-cell strong{color:var(--wine)}.detail-source{font-size:.84rem;color:var(--muted)}
+
+    .auth-form textarea{width:100%;border:1px solid #ded2ce;background:#fffefa;border-radius:12px;padding:12px 13px;color:var(--ink);font:inherit;resize:vertical;min-height:90px;outline:none}
+    .auth-form textarea:focus{border-color:#9e6879;box-shadow:0 0 0 3px rgba(101,21,45,.08)}
+    .admin-requests{display:grid;gap:12px}
+    .request-card{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fff}
+    .request-card h3{margin:0 0 4px;color:var(--wine);font-size:1rem}
+    .request-meta{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+    .request-reason{margin:8px 0 14px;white-space:pre-wrap}
+    .request-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .request-actions .btn{font-size:.82rem;padding:8px 13px}
+    .btn-danger{background:#9a3935}.btn-danger:hover{background:#762b28}
     @media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding-top:55px}.hero-art{min-height:330px}.filters{grid-template-columns:repeat(2,1fr)}.filters .field:first-child{grid-column:1/-1}.product-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.nav-wrap{padding:12px 16px}.nav-links{display:none}.hero{padding:48px 18px}.hero-art{min-height:275px}.orbit{width:250px;height:250px}.orbit.two{width:190px;height:190px}.earth{width:135px;height:135px}.float-card{font-size:.72rem;padding:9px 11px}.float-card.a{left:10px;top:20px}.float-card.b{right:10px;bottom:20px}.float-card.c{right:9px;top:20px}.section{padding:55px 18px}.section-head{display:block}.metric-grid,.product-grid,.about-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters .field:first-child{grid-column:auto}.compare-bar{align-items:stretch;flex-direction:column}.footer-inner{display:block}.footer-note{text-align:left;margin-top:14px}.detail-list{grid-template-columns:1fr}.nav-actions .btn{padding:9px 13px;font-size:.82rem}}
   [hidden] {
@@ -39,6 +50,7 @@
         <span class="user-chip" id="userChip"></span>
         <button class="btn btn-outline btn-small" id="loginOpen">Iniciar sesión</button>
         <button class="btn btn-small" id="registerOpen">Crear cuenta</button>
+        <button class="btn btn-outline btn-small" id="adminOpen" hidden>Solicitudes</button>
         <button class="btn btn-outline btn-small" id="logoutBtn" hidden>Cerrar sesión</button>
       </div>
     </div>
@@ -115,15 +127,30 @@
       <form class="auth-form" id="loginForm">
         <div><label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" required maxlength="254" autocomplete="email" placeholder="correo@ejemplo.com"></div>
         <div><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Tu contraseña"></div>
-        <div class="form-message" id="loginMessage" role="status"></div><button class="btn" type="submit">Iniciar sesión</button>
+        <div class="form-message" id="loginMessage" role="status"></div>
+        <button class="btn" type="submit">Iniciar sesión</button>
       </form>
+
       <form class="auth-form" id="registerForm" hidden>
-        <div><label for="registerName">Nombre completo</label><input id="registerName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Tu nombre"></div>
+        <div><label for="registerName">Nombre completo</label><input id="registerName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Tu nombre completo"></div>
         <div><label for="registerEmail">Correo electrónico</label><input id="registerEmail" type="email" required maxlength="254" autocomplete="email" placeholder="correo@ejemplo.com"></div>
         <div><label for="registerPassword">Contraseña</label><input id="registerPassword" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="Mínimo 10 caracteres"></div>
-        <p class="form-help">Tu contraseña se almacenará mediante un algoritmo de derivación seguro; no se guardará en texto plano.</p>
-        <div class="form-message" id="registerMessage" role="status"></div><button class="btn" type="submit">Crear mi cuenta</button>
+        <div><label for="registerReason">¿Por qué deseas acceder a EcoData?</label><textarea id="registerReason" required minlength="10" maxlength="1000" rows="3" placeholder="Describe brevemente el motivo de tu solicitud."></textarea></div>
+        <p class="form-help">Tu contraseña se almacenará mediante un algoritmo seguro. La cuenta quedará pendiente hasta que el administrador revise tu solicitud.</p>
+        <div class="form-message" id="registerMessage" role="status"></div>
+        <button class="btn" type="submit">Enviar solicitud</button>
       </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div><h2 id="adminTitle">Solicitudes de acceso</h2><p>Revisa las solicitudes pendientes y decide si autorizas el acceso.</p></div>
+        <button class="icon-btn" id="closeAdmin" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="adminMessage" class="form-message" role="status"></div>
+      <div id="adminRequests" class="admin-requests"><p class="loading">Cargando solicitudes…</p></div>
     </div>
   </div>
 
@@ -133,39 +160,445 @@
 
   <script>
     const API = '/api';
-    const state = {products:[], selected:new Set(), user:null, online:false, catalogs:{categories:[],materials:[],countries:[]}};
+    const state = {
+      products: [],
+      selected: new Set(),
+      user: null,
+      online: false,
+      catalogs: { categories: [], materials: [], countries: [] }
+    };
+
     const $ = (id) => document.getElementById(id);
-    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const formatValue = (value, digits=3) => value === null || value === undefined || value === '' ? 'Sin dato' : new Intl.NumberFormat('es-MX',{maximumFractionDigits:digits}).format(Number(value));
-    const levelClass = (level) => String(level||'').startsWith('Alto')?'high':String(level||'').startsWith('Medio')?'medium':'';
-    const levelLabel = (level) => level ? escapeHtml(String(level).replace(' (caso nacional)','')) : 'Sin clasificar';
-    const productIcon = (p) => { const names=(p.materiales||[]).map(m=>String(m.nombre).toLowerCase()).join(' '); if(names.includes('vidrio'))return '🫙'; if(names.includes('aluminio'))return '🥫'; if(names.includes('pet')||names.includes('plástico'))return '🧴'; return '📦'; };
-    async function api(path, options={}) { const response=await fetch(API+path,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options}); const data=await response.json().catch(()=>({error:'El servidor respondió con un formato no válido.'})); if(!response.ok)throw new Error(data.error||'No fue posible completar la solicitud.'); return data; }
-    function setApiStatus(online, text){state.online=online;const el=$('apiStatus');el.classList.toggle('online',online);el.innerHTML=`<span class="status-light"></span><span><strong>${online?'Base de datos conectada':'API sin conexión'}</strong> ${escapeHtml(text)}</span>`;}
-    async function checkHealth(){try{const h=await api('/health');setApiStatus(true,`Conexión disponible · ${escapeHtml(h.database||'PostgreSQL')}.`);return true;}catch(e){setApiStatus(false,'Para habilitar las consultas y el registro, inicia el servidor de EcoData. La página está diseñada para conectarse mediante su API.');$('productGrid').innerHTML='<div class="empty-state"><strong>El servidor aún no está conectado</strong>Inicia la API de EcoData en tu entorno local o despliega la aplicación con backend para cargar productos y registrar usuarios.</div>';$('resultCount').textContent='Sin conexión con la base de datos';return false;}}
-    async function loadCatalogs(){const d=await api('/catalogos');state.catalogs=d;$('categoryFilter').innerHTML='<option value="">Todas</option>'+(d.categories||[]).map(x=>`<option value="${x.id_categoria}">${escapeHtml(x.nombre)}</option>`).join('');$('materialFilter').innerHTML='<option value="">Todos</option>'+(d.materials||[]).map(x=>`<option value="${x.id_material}">${escapeHtml(x.nombre)}</option>`).join('');$('countryFilter').innerHTML='<option value="">Todos</option>'+(d.countries||[]).map(x=>`<option value="${x.id_pais}">${escapeHtml(x.nombre)}</option>`).join('');}
-    function queryString(){const p=new URLSearchParams();const q=$('searchInput').value.trim();if(q)p.set('q',q);if($('categoryFilter').value)p.set('categoria',$('categoryFilter').value);if($('materialFilter').value)p.set('material',$('materialFilter').value);if($('countryFilter').value)p.set('pais',$('countryFilter').value);if($('levelFilter').value)p.set('nivel',$('levelFilter').value);return p.toString();}
-    async function loadProducts(){if(!state.online)return;const grid=$('productGrid');grid.innerHTML='<div class="loading">Consultando PostgreSQL…</div>';try{const d=await api('/productos?'+queryString());state.products=d.products||[];state.selected.clear();renderProducts();updateCompareBar();$('heroProductCount').textContent=String(d.total??state.products.length);$('resultCount').textContent=`${d.total??state.products.length} producto(s) encontrado(s)`;}catch(e){grid.innerHTML=`<div class="empty-state"><strong>No se pudo realizar la consulta</strong>${escapeHtml(e.message)}</div>`;}}
-    function renderProducts(){const grid=$('productGrid');if(!state.products.length){grid.innerHTML='<div class="empty-state"><strong>No encontramos productos</strong>Prueba con otros términos o limpia los filtros.</div>';return;}grid.innerHTML=state.products.map(p=>{const impact=(p.impactos||[])[0]||{};const materials=p.materiales||[];return `<article class="product-card"><div class="product-top"><div class="product-symbol">${productIcon(p)}</div><span class="tag ${levelClass(impact.nivel_impacto)}">${levelLabel(impact.nivel_impacto)}</span></div><h3>${escapeHtml(p.nombre)}</h3><div class="product-sub">${escapeHtml(p.marca||'Marca no especificada')} · ${escapeHtml(p.categoria||'Sin categoría')}</div><div class="material-list">${materials.length?materials.map(m=>`<span class="material-pill">${escapeHtml(m.nombre)}</span>`).join(''):'<span class="material-pill">Material no registrado</span>'}</div><div class="impact-mini"><div><small>Energía registrada</small><strong>${formatValue(impact.consumo_energia)} ${impact.consumo_energia==null?'':'MJ*'}</strong></div><div><small>Emisiones CO₂e</small><strong>${formatValue(impact.emisiones_co2)} ${impact.emisiones_co2==null?'':'kg'}</strong></div></div><div class="card-actions"><label class="check-compare"><input type="checkbox" data-compare="${p.id_producto}" ${state.selected.has(Number(p.id_producto))?'checked':''}> Comparar</label><button class="btn btn-outline btn-small" data-detail="${p.id_producto}">Ver detalle</button></div></article>`;}).join('');grid.querySelectorAll('[data-compare]').forEach(el=>el.addEventListener('change',()=>toggleCompare(Number(el.dataset.compare),el.checked)));grid.querySelectorAll('[data-detail]').forEach(el=>el.addEventListener('click',()=>showDetail(Number(el.dataset.detail))));}
-    function toggleCompare(id,checked){if(checked){if(state.selected.size>=3){showNotice('Límite de comparación','Puedes seleccionar hasta tres productos a la vez.');renderProducts();return;}state.selected.add(id);}else state.selected.delete(id);updateCompareBar();}
-    function updateCompareBar(){$('compareBar').hidden=state.selected.size===0;$('compareCount').textContent=`${state.selected.size} producto(s) seleccionado(s)`;$('compareBtn').disabled=state.selected.size<2;}
-    async function compareProducts(){if(state.selected.size<2)return;try{const ids=[...state.selected].join(',');const d=await api('/comparar?ids='+encodeURIComponent(ids));const products=d.products||[];const fields=[['Categoría',p=>p.categoria],['Materiales',p=>(p.materiales||[]).map(m=>m.nombre).join(', ')||'Sin dato'],['Consumo de agua',p=>formatValue((p.impactos||[])[0]?.consumo_agua)],['Energía (MJ*)',p=>formatValue((p.impactos||[])[0]?.consumo_energia)],['Emisiones (kg CO₂e)',p=>formatValue((p.impactos||[])[0]?.emisiones_co2)],['Residuos',p=>formatValue((p.impactos||[])[0]?.residuos_generados)],['Nivel de impacto',p=>levelLabel((p.impactos||[])[0]?.nivel_impacto)],['Fuente',p=>(p.impactos||[]).map(i=>i.fuente).filter(Boolean).join(', ')||'Sin dato']];$('comparisonResult').hidden=false;$('comparisonResult').innerHTML=`<div class="section-head"><div><span class="section-kicker">Vista comparativa</span><h2 style="font-size:1.6rem">Comparación de productos</h2></div><button class="btn btn-outline btn-small" id="closeCompare">Cerrar comparación</button></div><div class="compare-wrap"><table class="compare-table"><thead><tr><th>Indicador</th>${products.map(p=>`<th>${escapeHtml(p.nombre)}</th>`).join('')}</tr></thead><tbody>${fields.map(([label,fn])=>`<tr><td>${label}</td>${products.map(p=>`<td>${escapeHtml(fn(p)??'Sin dato')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="form-help" style="margin-top:10px">* La energía de los tres envases del caso nacional se expresa en MJ. Las unidades de agua y residuos no están especificadas en el esquema actual. Los resultados dependen del alcance de cada fuente.</p>`;$('closeCompare').addEventListener('click',()=>{$('comparisonResult').hidden=true;});}catch(e){showNotice('No se pudo comparar',e.message);}}
-    async function showDetail(id){const p=state.products.find(x=>Number(x.id_producto)===id);if(!p)return;const impacts=p.impactos||[];const mats=p.materiales||[];$('detailTitle').textContent=p.nombre;$('detailBody').innerHTML=`<p class="product-sub">${escapeHtml(p.marca||'Marca no especificada')} · ${escapeHtml(p.categoria||'Sin categoría')} · País de fabricación: ${escapeHtml(p.pais||'No especificado')}</p><div class="detail-list"><div class="detail-cell"><small>Precio aproximado</small><strong>${formatValue(p.precio_aproximado,2)}</strong></div><div class="detail-cell"><small>Vida útil</small><strong>${escapeHtml(p.vida_util||'Sin dato')}</strong></div><div class="detail-cell"><small>Materiales</small><strong>${mats.length?mats.map(m=>escapeHtml(m.nombre)).join(', '):'Sin dato'}</strong></div><div class="detail-cell"><small>Reciclabilidad registrada</small><strong>${mats.length?mats.map(m=>m.reciclable===true?'Sí':m.reciclable===false?'No':'Sin dato').join(', '):'Sin dato'}</strong></div></div>${impacts.map(i=>`<h3 style="color:var(--wine);margin:18px 0 8px">Impacto ambiental</h3><div class="detail-list"><div class="detail-cell"><small>Consumo de agua (unidad no indicada)</small><strong>${formatValue(i.consumo_agua)}</strong></div><div class="detail-cell"><small>Energía (MJ en el caso de envases)</small><strong>${formatValue(i.consumo_energia)}</strong></div><div class="detail-cell"><small>Emisiones (kg CO₂e)</small><strong>${formatValue(i.emisiones_co2)}</strong></div><div class="detail-cell"><small>Residuos (unidad no indicada)</small><strong>${formatValue(i.residuos_generados)}</strong></div></div><p class="detail-source">Nivel: ${levelLabel(i.nivel_impacto)} · Fecha del dato: ${escapeHtml(i.fecha_dato||'No especificada')}<br>Fuente: ${escapeHtml(i.fuente||'Sin fuente registrada')}</p>`).join('')||'<p class="form-help">Este producto todavía no tiene mediciones ambientales registradas.</p>'}<p class="form-help" style="margin-top:15px">La clasificación Bajo/Medio/Alto corresponde al contexto del caso de estudio registrado; no es una calificación universal.</p>`;$('detailModal').classList.add('open');}
-    function showNotice(title,body){$('noticeTitle').textContent=title;$('noticeBody').textContent=body;$('noticeModal').classList.add('open');}
-    function openAuth(tab='login'){$('authModal').classList.add('open');switchAuthTab(tab);}
-    function switchAuthTab(tab){document.querySelectorAll('.auth-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('loginForm').hidden=tab!=='login';$('registerForm').hidden=tab!=='register';$('authTitle').textContent=tab==='login'?'Inicia sesión':'Crea tu cuenta';$('authSubtitle').textContent=tab==='login'?'Consulta EcoData con tu cuenta.':'Regístrate para acceder a tu perfil.';}
-    function message(id,text,type){const el=$(id);el.textContent=text;el.className='form-message show '+type;}
-    function clearMessage(id){const el=$(id);el.textContent='';el.className='form-message';}
-    function renderUser(){const logged=!!state.user;$('loginOpen').hidden=logged;$('registerOpen').hidden=logged;$('logoutBtn').hidden=!logged;$('userChip').style.display=logged?'inline':'none';$('userChip').textContent=logged?`Hola, ${state.user.nombre.split(' ')[0]}`:'';}
-    async function loadMe(){try{const d=await api('/auth/me');state.user=d.user;renderUser();}catch{state.user=null;renderUser();}}
-    $('loginOpen').addEventListener('click',()=>openAuth('login'));$('registerOpen').addEventListener('click',()=>openAuth('register'));$('closeAuth').addEventListener('click',()=>$('authModal').classList.remove('open'));$('closeDetail').addEventListener('click',()=>$('detailModal').classList.remove('open'));$('closeNotice').addEventListener('click',()=>$('noticeModal').classList.remove('open'));$('noticeOk').addEventListener('click',()=>$('noticeModal').classList.remove('open'));
-    document.querySelectorAll('.auth-tab').forEach(b=>b.addEventListener('click',()=>switchAuthTab(b.dataset.tab)));
-    $('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('open');});$('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('open');});
-    $('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('loginMessage');try{const d=await api('/auth/login',{method:'POST',body:JSON.stringify({correo:$('loginEmail').value,contrasena:$('loginPassword').value})});state.user=d.user;renderUser();$('authModal').classList.remove('open');$('loginForm').reset();showNotice('Sesión iniciada',`Bienvenida, ${d.user.nombre}.`);}catch(err){message('loginMessage',err.message,'error');}});
-    $('registerForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('registerMessage');try{const d=await api('/auth/registro',{method:'POST',body:JSON.stringify({nombre:$('registerName').value,correo:$('registerEmail').value,contrasena:$('registerPassword').value})});state.user=d.user;renderUser();$('authModal').classList.remove('open');$('registerForm').reset();showNotice('Cuenta creada',`Tu cuenta de EcoData quedó registrada. ¡Bienvenida, ${d.user.nombre}!`);}catch(err){message('registerMessage',err.message,'error');}});
-    $('logoutBtn').addEventListener('click',async()=>{try{await api('/auth/logout',{method:'POST',body:'{}'});}finally{state.user=null;renderUser();showNotice('Sesión cerrada','Tu sesión se cerró correctamente.');}});
-    $('searchBtn').addEventListener('click',loadProducts);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')loadProducts();});$('categoryFilter').addEventListener('change',loadProducts);$('materialFilter').addEventListener('change',loadProducts);$('countryFilter').addEventListener('change',loadProducts);$('levelFilter').addEventListener('change',loadProducts);$('clearFilters').addEventListener('click',()=>{$('searchInput').value='';$('categoryFilter').value='';$('materialFilter').value='';$('countryFilter').value='';$('levelFilter').value='';loadProducts();});$('compareBtn').addEventListener('click',compareProducts);$('clearCompare').addEventListener('click',()=>{state.selected.clear();renderProducts();updateCompareBar();$('comparisonResult').hidden=true;});
-    (async function init(){const connected=await checkHealth();if(connected){try{await Promise.all([loadCatalogs(),loadMe()]);await loadProducts();}catch(e){setApiStatus(false,'El servidor respondió, pero no fue posible cargar el catálogo. Revisa la configuración de PostgreSQL.');}}})();
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const formatValue = (value, digits = 3) =>
+      value === null || value === undefined || value === ''
+        ? 'Sin dato'
+        : new Intl.NumberFormat('es-MX', { maximumFractionDigits: digits }).format(Number(value));
+
+    const levelClass = (level) =>
+      String(level || '').startsWith('Alto') ? 'high' :
+      String(level || '').startsWith('Medio') ? 'medium' : '';
+
+    const levelLabel = (level) =>
+      level ? escapeHtml(String(level).replace(' (caso nacional)', '')) : 'Sin clasificar';
+
+    const productIcon = (p) => {
+      const names = (p.materiales || []).map(m => String(m.nombre).toLowerCase()).join(' ');
+      if (names.includes('vidrio')) return '🫙';
+      if (names.includes('aluminio')) return '🥫';
+      if (names.includes('pet') || names.includes('plástico')) return '🧴';
+      return '📦';
+    };
+
+    async function api(path, options = {}) {
+      const response = await fetch(API + path, {
+        credentials: 'same-origin',
+        ...options,
+        headers: {
+          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(options.headers || {})
+        }
+      });
+      const data = await response.json().catch(() => ({
+        error: 'El servidor respondió con un formato no válido.'
+      }));
+      if (!response.ok) throw new Error(data.error || 'No fue posible completar la solicitud.');
+      return data;
+    }
+
+    function setApiStatus(online, text) {
+      state.online = online;
+      const el = $('apiStatus');
+      el.classList.toggle('online', online);
+      el.innerHTML = `<span class="status-light"></span><span><strong>${online ? 'Base de datos conectada' : 'API sin conexión'}</strong> ${escapeHtml(text)}</span>`;
+    }
+
+    async function checkHealth() {
+      try {
+        const h = await api('/health');
+        setApiStatus(true, `Conexión disponible · ${h.database || 'PostgreSQL'}.`);
+        return true;
+      } catch {
+        setApiStatus(false, 'Inicia el servidor de EcoData para habilitar las consultas y el registro.');
+        $('productGrid').innerHTML = '<div class="empty-state"><strong>El servidor aún no está conectado</strong>Inicia la API de EcoData para cargar productos y registrar usuarios.</div>';
+        $('resultCount').textContent = 'Sin conexión con la base de datos';
+        return false;
+      }
+    }
+
+    async function loadCatalogs() {
+      const d = await api('/catalogos');
+      state.catalogs = d;
+      $('categoryFilter').innerHTML = '<option value="">Todas</option>' +
+        (d.categories || []).map(x => `<option value="${x.id_categoria}">${escapeHtml(x.nombre)}</option>`).join('');
+      $('materialFilter').innerHTML = '<option value="">Todos</option>' +
+        (d.materials || []).map(x => `<option value="${x.id_material}">${escapeHtml(x.nombre)}</option>`).join('');
+      $('countryFilter').innerHTML = '<option value="">Todos</option>' +
+        (d.countries || []).map(x => `<option value="${x.id_pais}">${escapeHtml(x.nombre)}</option>`).join('');
+    }
+
+    function queryString() {
+      const p = new URLSearchParams();
+      const q = $('searchInput').value.trim();
+      if (q) p.set('q', q);
+      if ($('categoryFilter').value) p.set('categoria', $('categoryFilter').value);
+      if ($('materialFilter').value) p.set('material', $('materialFilter').value);
+      if ($('countryFilter').value) p.set('pais', $('countryFilter').value);
+      if ($('levelFilter').value) p.set('nivel', $('levelFilter').value);
+      return p.toString();
+    }
+
+    async function loadProducts() {
+      if (!state.online) return;
+      const grid = $('productGrid');
+      grid.innerHTML = '<div class="loading">Consultando PostgreSQL…</div>';
+      try {
+        const d = await api('/productos?' + queryString());
+        state.products = d.products || [];
+        state.selected.clear();
+        renderProducts();
+        updateCompareBar();
+        $('heroProductCount').textContent = String(d.total ?? state.products.length);
+        $('resultCount').textContent = `${d.total ?? state.products.length} producto(s) encontrado(s)`;
+      } catch (e) {
+        grid.innerHTML = `<div class="empty-state"><strong>No se pudo realizar la consulta</strong>${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function renderProducts() {
+      const grid = $('productGrid');
+      if (!state.products.length) {
+        grid.innerHTML = '<div class="empty-state"><strong>No encontramos productos</strong>Prueba con otros términos o limpia los filtros.</div>';
+        return;
+      }
+
+      grid.innerHTML = state.products.map(p => {
+        const impact = (p.impactos || [])[0] || {};
+        const materials = p.materiales || [];
+        return `<article class="product-card">
+          <div class="product-top"><div class="product-symbol">${productIcon(p)}</div>
+            <span class="tag ${levelClass(impact.nivel_impacto)}">${levelLabel(impact.nivel_impacto)}</span></div>
+          <h3>${escapeHtml(p.nombre)}</h3>
+          <div class="product-sub">${escapeHtml(p.marca || 'Marca no especificada')} · ${escapeHtml(p.categoria || 'Sin categoría')}</div>
+          <div class="material-list">${materials.length
+            ? materials.map(m => `<span class="material-pill">${escapeHtml(m.nombre)}</span>`).join('')
+            : '<span class="material-pill">Material no registrado</span>'}</div>
+          <div class="impact-mini">
+            <div><small>Energía registrada</small><strong>${formatValue(impact.consumo_energia)} ${impact.consumo_energia == null ? '' : 'MJ*'}</strong></div>
+            <div><small>Emisiones CO₂e</small><strong>${formatValue(impact.emisiones_co2)} ${impact.emisiones_co2 == null ? '' : 'kg'}</strong></div>
+          </div>
+          <div class="card-actions">
+            <label class="check-compare"><input type="checkbox" data-compare="${p.id_producto}" ${state.selected.has(Number(p.id_producto)) ? 'checked' : ''}> Comparar</label>
+            <button class="btn btn-outline btn-small" data-detail="${p.id_producto}">Ver detalle</button>
+          </div>
+        </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-compare]').forEach(el =>
+        el.addEventListener('change', () => toggleCompare(Number(el.dataset.compare), el.checked)));
+      grid.querySelectorAll('[data-detail]').forEach(el =>
+        el.addEventListener('click', () => showDetail(Number(el.dataset.detail))));
+    }
+
+    function toggleCompare(id, checked) {
+      if (checked) {
+        if (state.selected.size >= 3) {
+          showNotice('Límite de comparación', 'Puedes seleccionar hasta tres productos a la vez.');
+          renderProducts();
+          return;
+        }
+        state.selected.add(id);
+      } else {
+        state.selected.delete(id);
+      }
+      updateCompareBar();
+    }
+
+    function updateCompareBar() {
+      $('compareBar').hidden = state.selected.size === 0;
+      $('compareCount').textContent = `${state.selected.size} producto(s) seleccionado(s)`;
+      $('compareBtn').disabled = state.selected.size < 2;
+    }
+
+    async function compareProducts() {
+      if (state.selected.size < 2) return;
+      try {
+        const ids = [...state.selected].join(',');
+        const d = await api('/comparar?ids=' + encodeURIComponent(ids));
+        const products = d.products || [];
+        const fields = [
+          ['Categoría', p => p.categoria],
+          ['Materiales', p => (p.materiales || []).map(m => m.nombre).join(', ') || 'Sin dato'],
+          ['Consumo de agua', p => formatValue((p.impactos || [])[0]?.consumo_agua)],
+          ['Energía (MJ*)', p => formatValue((p.impactos || [])[0]?.consumo_energia)],
+          ['Emisiones (kg CO₂e)', p => formatValue((p.impactos || [])[0]?.emisiones_co2)],
+          ['Residuos', p => formatValue((p.impactos || [])[0]?.residuos_generados)],
+          ['Nivel de impacto', p => levelLabel((p.impactos || [])[0]?.nivel_impacto)],
+          ['Fuente', p => (p.impactos || []).map(i => i.fuente).filter(Boolean).join(', ') || 'Sin dato']
+        ];
+        $('comparisonResult').hidden = false;
+        $('comparisonResult').innerHTML = `
+          <div class="section-head"><div><span class="section-kicker">Vista comparativa</span><h2 style="font-size:1.6rem">Comparación de productos</h2></div>
+          <button class="btn btn-outline btn-small" id="closeCompare">Cerrar comparación</button></div>
+          <div class="compare-wrap"><table class="compare-table"><thead><tr><th>Indicador</th>
+          ${products.map(p => `<th>${escapeHtml(p.nombre)}</th>`).join('')}</tr></thead><tbody>
+          ${fields.map(([label, fn]) => `<tr><td>${label}</td>${products.map(p => `<td>${escapeHtml(fn(p) ?? 'Sin dato')}</td>`).join('')}</tr>`).join('')}
+          </tbody></table></div>
+          <p class="form-help" style="margin-top:10px">* La energía de los tres envases del caso nacional se expresa en MJ. Las unidades de agua y residuos no están especificadas en el esquema actual. Los resultados dependen del alcance de cada fuente.</p>`;
+        $('closeCompare').addEventListener('click', () => { $('comparisonResult').hidden = true; });
+      } catch (e) {
+        showNotice('No se pudo comparar', e.message);
+      }
+    }
+
+    function showDetail(id) {
+      const p = state.products.find(x => Number(x.id_producto) === id);
+      if (!p) return;
+      const impacts = p.impactos || [];
+      const mats = p.materiales || [];
+      $('detailTitle').textContent = p.nombre;
+      $('detailBody').innerHTML = `
+        <p class="product-sub">${escapeHtml(p.marca || 'Marca no especificada')} · ${escapeHtml(p.categoria || 'Sin categoría')} · País de fabricación: ${escapeHtml(p.pais || 'No especificado')}</p>
+        <div class="detail-list">
+          <div class="detail-cell"><small>Precio aproximado</small><strong>${formatValue(p.precio_aproximado, 2)}</strong></div>
+          <div class="detail-cell"><small>Vida útil</small><strong>${escapeHtml(p.vida_util || 'Sin dato')}</strong></div>
+          <div class="detail-cell"><small>Materiales</small><strong>${mats.length ? mats.map(m => escapeHtml(m.nombre)).join(', ') : 'Sin dato'}</strong></div>
+          <div class="detail-cell"><small>Reciclabilidad registrada</small><strong>${mats.length ? mats.map(m => m.reciclable === true ? 'Sí' : m.reciclable === false ? 'No' : 'Sin dato').join(', ') : 'Sin dato'}</strong></div>
+        </div>
+        ${impacts.map(i => `<h3 style="color:var(--wine);margin:18px 0 8px">Impacto ambiental</h3>
+          <div class="detail-list">
+            <div class="detail-cell"><small>Consumo de agua (unidad no indicada)</small><strong>${formatValue(i.consumo_agua)}</strong></div>
+            <div class="detail-cell"><small>Energía (MJ en el caso de envases)</small><strong>${formatValue(i.consumo_energia)}</strong></div>
+            <div class="detail-cell"><small>Emisiones (kg CO₂e)</small><strong>${formatValue(i.emisiones_co2)}</strong></div>
+            <div class="detail-cell"><small>Residuos (unidad no indicada)</small><strong>${formatValue(i.residuos_generados)}</strong></div>
+          </div>
+          <p class="detail-source">Nivel: ${levelLabel(i.nivel_impacto)} · Fecha del dato: ${escapeHtml(i.fecha_dato || 'No especificada')}<br>Fuente: ${escapeHtml(i.fuente || 'Sin fuente registrada')}</p>`).join('') ||
+          '<p class="form-help">Este producto todavía no tiene mediciones ambientales registradas.</p>'}
+        <p class="form-help" style="margin-top:15px">La clasificación Bajo/Medio/Alto corresponde al contexto del caso de estudio registrado; no es una calificación universal.</p>`;
+      $('detailModal').classList.add('open');
+    }
+
+    function showNotice(title, body) {
+      $('noticeTitle').textContent = title;
+      $('noticeBody').textContent = body;
+      $('noticeModal').classList.add('open');
+    }
+
+    function openAuth(tab = 'login') {
+      $('authModal').classList.add('open');
+      switchAuthTab(tab);
+    }
+
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      $('loginForm').hidden = tab !== 'login';
+      $('registerForm').hidden = tab !== 'register';
+      $('authTitle').textContent = tab === 'login' ? 'Inicia sesión' : 'Solicita tu cuenta';
+      $('authSubtitle').textContent = tab === 'login'
+        ? 'Accede a EcoData con tu cuenta autorizada.'
+        : 'Completa tus datos. El administrador revisará tu solicitud.';
+      clearMessage('loginMessage');
+      clearMessage('registerMessage');
+    }
+
+    function message(id, text, type = 'error') {
+      const el = $(id);
+      el.textContent = text;
+      el.className = 'form-message show ' + type;
+    }
+
+    function clearMessage(id) {
+      const el = $(id);
+      el.textContent = '';
+      el.className = 'form-message';
+    }
+
+    function renderUser() {
+      const logged = !!state.user;
+      $('loginOpen').hidden = logged;
+      $('registerOpen').hidden = logged;
+      $('logoutBtn').hidden = !logged;
+      $('adminOpen').hidden = !logged || state.user.rol !== 'admin';
+      $('userChip').style.display = logged ? 'inline' : 'none';
+      $('userChip').textContent = logged ? `Hola, ${state.user.nombre.split(' ')[0]}` : '';
+    }
+
+    async function loadMe() {
+      try {
+        const d = await api('/auth/me');
+        state.user = d.user;
+      } catch {
+        state.user = null;
+      }
+      renderUser();
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      clearMessage('loginMessage');
+      try {
+        await api('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            correo: $('loginEmail').value,
+            contrasena: $('loginPassword').value
+          })
+        });
+        await loadMe();
+        $('authModal').classList.remove('open');
+        $('loginForm').reset();
+        showNotice('Sesión iniciada', `Bienvenida, ${state.user?.nombre || 'a EcoData'}.`);
+      } catch (err) {
+        message('loginMessage', err.message);
+      }
+    }
+
+    async function submitRegistration(e) {
+      e.preventDefault();
+      clearMessage('registerMessage');
+      try {
+        const d = await api('/auth/registro', {
+          method: 'POST',
+          body: JSON.stringify({
+            nombre: $('registerName').value.trim(),
+            correo: $('registerEmail').value.trim(),
+            contrasena: $('registerPassword').value,
+            motivo: $('registerReason').value.trim()
+          })
+        });
+        $('registerForm').reset();
+        $('authModal').classList.remove('open');
+        showNotice('Solicitud enviada', d.message || 'Tu solicitud fue enviada. El administrador debe aprobarla antes de que puedas iniciar sesión.');
+      } catch (err) {
+        message('registerMessage', err.message);
+      }
+    }
+
+    async function loadAdminRequests() {
+      $('adminRequests').innerHTML = '<p class="loading">Cargando solicitudes…</p>';
+      clearMessage('adminMessage');
+      try {
+        const d = await api('/admin/solicitudes');
+        const requests = d.solicitudes || [];
+        if (!requests.length) {
+          $('adminRequests').innerHTML = '<div class="empty-state"><strong>No hay solicitudes pendientes</strong>Cuando alguien solicite acceso, aparecerá aquí.</div>';
+          return;
+        }
+        $('adminRequests').innerHTML = requests.map(s => `
+          <article class="request-card">
+            <h3>${escapeHtml(s.nombre)}</h3>
+            <div class="request-meta">${escapeHtml(s.correo)} · Solicitud #${s.id_solicitud} · ${escapeHtml(new Date(s.fecha_solicitud).toLocaleString('es-MX'))}</div>
+            <div class="request-reason"><strong>Motivo:</strong> ${escapeHtml(s.motivo)}</div>
+            <div class="field"><label for="obs-${s.id_solicitud}">Observaciones (opcional)</label><input id="obs-${s.id_solicitud}" maxlength="1000" placeholder="Comentario de revisión"></div>
+            <div class="request-actions">
+              <button class="btn" data-approve="${s.id_solicitud}">Aprobar solicitud</button>
+              <button class="btn btn-danger" data-reject="${s.id_solicitud}">Rechazar solicitud</button>
+            </div>
+          </article>`).join('');
+
+        $('adminRequests').querySelectorAll('[data-approve]').forEach(btn =>
+          btn.addEventListener('click', () => decideRequest(Number(btn.dataset.approve), 'aprobada')));
+        $('adminRequests').querySelectorAll('[data-reject]').forEach(btn =>
+          btn.addEventListener('click', () => decideRequest(Number(btn.dataset.reject), 'rechazada')));
+      } catch (err) {
+        $('adminRequests').innerHTML = '';
+        message('adminMessage', err.message);
+      }
+    }
+
+    async function decideRequest(id, decision) {
+      const observaciones = $(`obs-${id}`)?.value.trim() || '';
+      const action = decision === 'aprobada' ? 'aprobar' : 'rechazar';
+      if (!confirm(`¿Confirmas que deseas ${action} esta solicitud?`)) return;
+      try {
+        const d = await api(`/admin/solicitudes/${id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ decision, observaciones })
+        });
+        message('adminMessage', d.message || 'La solicitud fue procesada.', 'success');
+        await loadAdminRequests();
+      } catch (err) {
+        message('adminMessage', err.message);
+      }
+    }
+
+    $('loginOpen').addEventListener('click', () => openAuth('login'));
+    $('registerOpen').addEventListener('click', () => openAuth('register'));
+    $('logoutBtn').addEventListener('click', async () => {
+      try {
+        await api('/auth/logout', { method: 'POST', body: '{}' });
+      } catch (err) {
+        showNotice('No se pudo cerrar la sesión', err.message);
+      } finally {
+        state.user = null;
+        renderUser();
+        showNotice('Sesión cerrada', 'Tu sesión se cerró correctamente.');
+      }
+    });
+
+    $('adminOpen').addEventListener('click', async () => {
+      $('adminModal').classList.add('open');
+      await loadAdminRequests();
+    });
+
+    $('closeAuth').addEventListener('click', () => $('authModal').classList.remove('open'));
+    $('closeDetail').addEventListener('click', () => $('detailModal').classList.remove('open'));
+    $('closeNotice').addEventListener('click', () => $('noticeModal').classList.remove('open'));
+    $('noticeOk').addEventListener('click', () => $('noticeModal').classList.remove('open'));
+    $('closeAdmin').addEventListener('click', () => $('adminModal').classList.remove('open'));
+
+    document.querySelectorAll('.auth-tab').forEach(b =>
+      b.addEventListener('click', () => switchAuthTab(b.dataset.tab)));
+
+    $('authModal').addEventListener('click', e => {
+      if (e.target === $('authModal')) $('authModal').classList.remove('open');
+    });
+    $('detailModal').addEventListener('click', e => {
+      if (e.target === $('detailModal')) $('detailModal').classList.remove('open');
+    });
+    $('adminModal').addEventListener('click', e => {
+      if (e.target === $('adminModal')) $('adminModal').classList.remove('open');
+    });
+
+    $('loginForm').addEventListener('submit', submitLogin);
+    $('registerForm').addEventListener('submit', submitRegistration);
+
+    $('searchBtn').addEventListener('click', loadProducts);
+    $('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') loadProducts();
+    });
+    ['categoryFilter', 'materialFilter', 'countryFilter', 'levelFilter'].forEach(id =>
+      $(id).addEventListener('change', loadProducts));
+
+    $('clearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      $('categoryFilter').value = '';
+      $('materialFilter').value = '';
+      $('countryFilter').value = '';
+      $('levelFilter').value = '';
+      loadProducts();
+    });
+
+    $('compareBtn').addEventListener('click', compareProducts);
+    $('clearCompare').addEventListener('click', () => {
+      state.selected.clear();
+      renderProducts();
+      updateCompareBar();
+      $('comparisonResult').hidden = true;
+    });
+
+    (async function init() {
+      const connected = await checkHealth();
+      if (!connected) return;
+      try {
+        await Promise.all([loadCatalogs(), loadMe()]);
+        await loadProducts();
+      } catch (e) {
+        setApiStatus(false, 'El servidor respondió, pero no fue posible cargar el catálogo. Revisa la configuración de PostgreSQL.');
+      }
+    })();
   </script>
 </body>
 </html>
