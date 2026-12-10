@@ -1,0 +1,38 @@
+# EcoData - Practicas 9 a 12
+# Un solo comando construye la base desde cero y ejecuta todo:
+#   docker compose up --abort-on-container-exit --exit-code-from runner
+#
+# Las credenciales se leen del archivo .env (copia .env.example a .env).
+# Si no existe .env, se usan valores de desarrollo local que solo sirven
+# dentro de esta red de Docker; no son credenciales reales.
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ecodata_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solo_desarrollo_local}
+      POSTGRES_DB: postgres
+    # Sin "ports": el runner se conecta por la red interna de Docker, asi el
+    # comando funciona aunque el puerto este ocupado o reservado por Windows.
+    # Para entrar a la base a mano: docker compose exec db psql -U ecodata_admin -d ecodata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  runner:
+    image: postgres:18
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER:-ecodata_admin}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-solo_desarrollo_local}
+    volumes:
+      - ./practica9-12:/trabajo:ro
+    working_dir: /trabajo
+    command: ["bash", "scripts/todo.sh"]
