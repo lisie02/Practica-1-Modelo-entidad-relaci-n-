@@ -1,0 +1,46 @@
+group: EcoData (practica 9-12)
+description: Generado desde la base ecodata reconstruida con practica9-12/scripts/reconstruir.sh
+
+categoria = {
+id_categoria:number, nombre:string
+1,'Envases para bebidas'
+2,'Productos reutilizables'
+3,'Productos desechables'
+}
+
+material = {
+id_material:number, nombre:string, tipo:string
+1,'PET','Plástico'
+2,'Vidrio','Vidrio'
+3,'Aluminio','Metal'
+4,'Acero inoxidable','Metal'
+}
+
+fuente = {
+id_fuente:number, nombre:string, tipo:string
+1,'INECC - Estudio de ACV de envases de PET posconsumo en México','Estudio institucional'
+2,'UANL - Sustentabilidad de materiales para envasado de refrescos','Artículo científico'
+3,'UNAM - Análisis de ciclo de vida de botellas PET recolectadas en Ecatepec','Tesis de maestría'
+}
+
+producto = {
+id_producto:number, nombre:string, marca:string, id_categoria:number
+1,'Botella PET para refresco de 355 ml','Coca-Cola',1
+2,'Envase de vidrio para refresco de 355 ml','Coca-Cola',1
+3,'Lata de aluminio para refresco de 355 ml','Coca-Cola',1
+}
+
+producto_material = {
+id_producto:number, id_material:number
+1,1
+2,2
+3,3
+}
+
+impacto_ambiental = {
+id_impacto:number, id_producto:number, id_fuente:number, consumo_energia:number, emisiones_co2:number, nivel_impacto:string
+1,1,2,1.80,0.095000,'Bajo (caso nacional)'
+2,2,2,7.60,0.813000,'Alto (caso nacional)'
+3,3,2,5.10,0.301000,'Medio (caso nacional)'
+}
+
