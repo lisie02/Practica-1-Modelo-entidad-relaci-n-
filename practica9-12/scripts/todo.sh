@@ -1,7 +1,24 @@
 #!/usr/bin/env bash
 # Punto de entrada del contenedor "runner" (Parte 5).
-# Por ahora reconstruye la base; en los siguientes pasos se agregan
-# las consultas de la Parte 3 y las pruebas de la Parte 4.
+# 1) Reconstruye la base desde cero.  2) Ejecuta las consultas.  3) Ejecuta las pruebas.
+# Cualquier error detiene todo y el contenedor termina con codigo distinto de 0.
 set -euo pipefail
-cd "$(dirname "$0")"
-bash reconstruir.sh
+cd "$(dirname "$0")/.."
+PSQL=(psql -X -v ON_ERROR_STOP=1 -d ecodata)
+
+bash scripts/reconstruir.sh
+
+echo
+echo "################ PRUEBAS ################"
+for f in pruebas/*.sql; do
+  echo
+  echo "======== $f"
+  "${PSQL[@]}" -f "$f"
+done
+
+echo
+echo "################ EDICION EN LOTE (2.4) ################"
+"${PSQL[@]}" -f edicion/2.4-archivar-solicitudes.sql
+
+echo
+echo "== TODO TERMINO SIN ERRORES"

@@ -106,6 +106,7 @@ ORDER BY f.nombre;
 Resultado en PostgreSQL (1 fila): `UANL - Sustentabilidad de materiales para envasado de refrescos`.
 
 Captura de RelaX: ![C3 en RelaX](evidencias/calculo/c3-relax.png)
+![C3 en RelaX, continuación](evidencias/calculo/c3.1-relax.png)
 
 **Comprobación:** RelaX devuelve la misma fila. A mano: el vidrio (material 2) solo está
 en el producto 2, y el único impacto del producto 2 (id_impacto 2) viene de la fuente 2 (UANL).
@@ -192,8 +193,150 @@ materiales 1, 2 y 3; el 4 (Acero inoxidable) no aparece.
 
 ## Ejercicio 1.2. Cálculo de dominios
 
-*(Pendiente: siguiente paso.)*
+Se reescribe **C2** («¿qué productos tienen al menos un registro de impacto con más de
+0.3 kg de CO₂?»). RelaX no tiene pestaña de cálculo de dominios, así que esta parte
+se entrega escrita y razonada.
+
+En cálculo de dominios cada variable representa **un valor de una columna**, no un renglón
+completo. Por eso cada relación se escribe con **una variable por atributo**, en el orden
+del esquema real de la base:
+
+- `producto(id_producto, nombre, marca, precio_aproximado, vida_util, id_categoria, id_pais, activo)`
+- `impacto_ambiental(id_impacto, id_producto, id_fuente, consumo_agua, consumo_energia, emisiones_co2, residuos_generados, nivel_impacto, fecha_dato)`
+
+### Expresión
+
+{ ⟨n⟩ | ∃ip ∃ma ∃pr ∃vu ∃ic ∃pa ∃ac ( producto(ip, n, ma, pr, vu, ic, pa, ac) ∧
+∃ii ∃if ∃ag ∃en ∃e ∃re ∃ni ∃fd ( impacto_ambiental(ii, ip, if, ag, en, e, re, ni, fd) ∧ e > 0.3 ) ) }
+
+- `n` es la única variable **libre**: es el nombre del producto, lo que se devuelve.
+- `ip` aparece en **las dos** relaciones. Repetir la misma variable es lo que expresa la
+  reunión `i.id_producto = p.id_producto`; en dominios no hace falta escribir esa igualdad.
+- `e` toma el valor de `emisiones_co2` y es la única que se compara (`e > 0.3`).
+- Las demás (`ma`, `pr`, `vu`, `ic`, `pa`, `ac`, `ii`, `if`, `ag`, `en`, `re`, `ni`, `fd`)
+  solo «rellenan» posiciones: están cuantificadas con ∃ porque no importa su valor.
+- La expresión es segura: `n`, `ip` y `e` están atadas a una posición de una relación.
+
+### Comparación con la versión de tuplas
+
+Tuplas (C2): { p.nombre | producto(p) ∧ ∃i ( impacto_ambiental(i) ∧ i.id_producto = p.id_producto ∧ i.emisiones_co2 > 0.3 ) }
+
+| Aspecto | Cálculo de tuplas | Cálculo de dominios |
+|---|---|---|
+| Qué representa una variable | Un renglón completo (`p`, `i`) | Un valor de una columna (`n`, `ip`, `e`, …) |
+| Variables usadas | 2: `p` (libre) e `i` (cuantificada) | 16: 1 libre (`n`) y 15 cuantificadas |
+| Cómo se escribe la reunión | Con una igualdad explícita: `i.id_producto = p.id_producto` | Repitiendo la variable `ip` en las dos relaciones |
+| Cómo se nombra una columna | Por su nombre: `i.emisiones_co2` | Por su posición dentro de la relación |
+| Dependencia del esquema | Si se agrega una columna, la expresión no cambia | Si se agrega una columna, hay que reescribir todos los átomos |
+
+**¿Cuál resulta más clara?** Para EcoData, la de **tuplas**. `producto` tiene 8 columnas e
+`impacto_ambiental` tiene 9, así que la versión de dominios obliga a escribir 15 variables
+que no aportan nada a la pregunta, y para leerla hay que contar posiciones. La de dominios
+tiene una ventaja: la reunión queda implícita al compartir `ip`, y en relaciones con pocas
+columnas (por ejemplo, `producto_material(ip, im)`) es igual de corta y muy legible. También
+es la forma en que se escriben las consultas en Datalog y QBE.
+
+### Comprobación
+
+La expresión de dominios pide lo mismo que C2: un nombre `n` de producto para el que existe
+un renglón de `impacto_ambiental` con el mismo `id_producto` y `emisiones_co2 > 0.3`. Con los
+datos (0.095, 0.813 y 0.301) el resultado son las mismas **2 filas** que devolvieron
+PostgreSQL y RelaX en C2: `Envase de vidrio para refresco de 355 ml` y
+`Lata de aluminio para refresco de 355 ml`.
 
 ## Ejercicio 1.3. Una pregunta en tres lenguajes
 
-*(Pendiente.)*
+La consulta de división de las Prácticas 6-8 (`consulta-21-division-relacional`) pregunta:
+**«¿Qué productos fueron evaluados por todas las fuentes?»**
+
+### (a) La división original
+
+**Álgebra relacional** (pestaña *Álgebra Relacional* de RelaX):
+```
+π id_producto, id_fuente (impacto_ambiental) ÷ π id_fuente (fuente)
+```
+
+**Cálculo de tuplas** (pestaña *TRC*):
+```
+{ p.id_producto | producto(p) and not exists f (fuente(f)
+  and not exists i (impacto_ambiental(i) and i.id_producto = p.id_producto
+  and i.id_fuente = f.id_fuente)) }
+```
+
+**SQL** ([`calculo/d1-division-todas-fuentes.sql`](calculo/d1-division-todas-fuentes.sql)):
+```sql
+SELECT p.id_producto, p.nombre
+FROM producto p
+WHERE NOT EXISTS (SELECT 1
+                  FROM fuente f
+                  WHERE NOT EXISTS (SELECT 1
+                                    FROM impacto_ambiental i
+                                    WHERE i.id_producto = p.id_producto
+                                      AND i.id_fuente = f.id_fuente))
+ORDER BY p.id_producto;
+```
+
+**Resultado: 0 filas en los tres lenguajes.**
+Capturas: ![División en álgebra](evidencias/calculo/d1-algebra-relax.png)
+![División en TRC](evidencias/calculo/d1-trc-relax.png)
+
+**Por qué es correcto que salga vacío:** en las Prácticas 6-8 el grupo de RelaX tenía una sola
+fuente (la UANL), así que la división devolvía los 3 productos. La base reconstruida tiene las
+3 fuentes de `002-datos-catalogos.sql` (INECC, UANL y UNAM), y solo la UANL tiene registros en
+`impacto_ambiental`. Ningún producto fue evaluado por las tres, así que el cociente queda vacío.
+El cambio en el resultado viene de los datos, no de la consulta.
+
+### (b) La misma división con un resultado que no queda vacío
+
+Para comprobar que los tres lenguajes coinciden en un caso con filas, se acota el divisor a las
+fuentes de tipo artículo científico: **«¿Qué productos fueron evaluados por todas las fuentes
+que son artículos científicos?»**
+
+**Álgebra relacional:**
+```
+π id_producto, id_fuente (impacto_ambiental) ÷ π id_fuente (σ tipo = 'Artículo científico' (fuente))
+```
+
+**Cálculo de tuplas:**
+```
+{ p.id_producto | producto(p) and not exists f (fuente(f)
+  and f.tipo = 'Artículo científico'
+  and not exists i (impacto_ambiental(i) and i.id_producto = p.id_producto
+  and i.id_fuente = f.id_fuente)) }
+```
+
+**SQL** ([`calculo/d2-division-articulos.sql`](calculo/d2-division-articulos.sql)):
+```sql
+SELECT p.id_producto, p.nombre
+FROM producto p
+WHERE NOT EXISTS (SELECT 1
+                  FROM fuente f
+                  WHERE f.tipo = 'Artículo científico'
+                    AND NOT EXISTS (SELECT 1
+                                    FROM impacto_ambiental i
+                                    WHERE i.id_producto = p.id_producto
+                                      AND i.id_fuente = f.id_fuente))
+ORDER BY p.id_producto;
+```
+
+**Resultado: 3 filas en los tres lenguajes** (`id_producto` 1, 2 y 3).
+Capturas: ![División acotada en álgebra](evidencias/calculo/d2-algebra-relax.png)
+![División acotada en TRC](evidencias/calculo/d2-trc-relax.png)
+
+**Comprobación a mano:** la única fuente de tipo artículo científico es la UANL (id 2), y la
+UANL tiene un registro de impacto para cada uno de los 3 productos.
+
+### ¿Qué lenguaje dice *cómo* y cuáles dicen *qué*?
+
+- **Álgebra relacional: dice cómo.** Es una secuencia de operaciones: primero proyecta
+  `impacto_ambiental`, luego proyecta (y en (b) selecciona) `fuente`, y al final divide. El árbol
+  que dibuja RelaX es justamente ese orden de pasos.
+- **Cálculo de tuplas: dice qué.** Solo describe la condición que debe cumplir el producto
+  («no existe una fuente de la que no tenga impacto») y no indica en qué orden recorrer las tablas.
+- **SQL: también dice qué.** Es declarativo y su `WHERE NOT EXISTS … NOT EXISTS` es casi una
+  traducción literal del cálculo de tuplas. El orden real de ejecución lo decide el optimizador de
+  PostgreSQL (se puede ver con `EXPLAIN`, ejercicio 3.3).
+
+SQL no tiene un operador de división, por eso se escribe con doble `NOT EXISTS`. Una alternativa
+equivalente es contar: el producto cumple si el número de fuentes distintas que lo evaluaron es
+igual al número total de fuentes (`GROUP BY … HAVING COUNT(DISTINCT id_fuente) = (SELECT COUNT(*) FROM fuente)`).

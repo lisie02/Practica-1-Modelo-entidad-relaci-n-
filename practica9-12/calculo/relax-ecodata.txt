@@ -1,5 +1,4 @@
-group: EcoData (practica 9-12)
-description: Generado desde la base ecodata reconstruida con practica9-12/scripts/reconstruir.sh
+group: EcoData
 
 categoria = {
 id_categoria:number, nombre:string

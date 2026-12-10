@@ -36,3 +36,30 @@ services:
       - ./practica9-12:/trabajo:ro
     working_dir: /trabajo
     command: ["bash", "scripts/todo.sh"]
+
+  # ---- Ejercicio 2.3 (segundo gestor). Solo se levanta con el perfil "portabilidad":
+  #   docker compose --profile portabilidad up --abort-on-container-exit --exit-code-from mariadb-runner mariadb mariadb-runner
+  mariadb:
+    image: mariadb:11.4
+    profiles: ["portabilidad"]
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-solo_desarrollo_local}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mariadb-runner:
+    image: mariadb:11.4
+    profiles: ["portabilidad"]
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      MARIADB_HOST: mariadb
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-solo_desarrollo_local}
+    volumes:
+      - ./practica9-12:/trabajo:ro
+    working_dir: /trabajo
+    command: ["bash", "portabilidad/correr-mariadb.sh"]
