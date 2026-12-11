@@ -1,0 +1,45 @@
+# Integracion continua de las Practicas 9-12 (EcoData).
+# En cada Pull Request: levanta PostgreSQL 18, reconstruye el esquema desde las migraciones
+# versionadas, carga los datos de prueba, ejecuta las consultas, verifica resultados y corre
+# las pruebas de la Parte 4. Si algo falla, el flujo falla.
+name: CI EcoData
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  base-de-datos:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ecodata_admin
+          POSTGRES_PASSWORD: solo_ci          # base desechable del flujo, no es una credencial real
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecodata_admin -d postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: ecodata_admin
+      PGPASSWORD: solo_ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cliente psql
+        run: psql --version
+
+      - name: Reconstruir esquema, cargar datos, consultas, verificacion y pruebas
+        run: bash practica9-12/scripts/todo.sh
+
+      - name: Verificar de nuevo una consulta tras las pruebas
+        run: bash practica9-12/scripts/verificar.sh

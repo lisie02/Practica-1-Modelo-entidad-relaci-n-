@@ -13,6 +13,10 @@ echo "################ CONSULTAS (PARTE 3) ################"
 bash scripts/consultas.sh
 
 echo
+echo "################ VERIFICACION DE RESULTADOS ################"
+bash scripts/verificar.sh
+
+echo
 echo "################ PRUEBAS ################"
 for f in pruebas/*.sql; do
   echo
