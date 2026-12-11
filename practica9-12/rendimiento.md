@@ -38,7 +38,7 @@ GroupAggregate  (actual time=… rows=3)
         ->  Seq Scan on bitacora_consulta  (actual rows=352)
               Filter: ((consultado_en >= …) AND (consultado_en < …))
               Rows Removed by Filter: 119648
-Execution Time: {{T_ANTES}} ms
+Execution Time: 12.019 ms
 ```
 
 Sin índice, PostgreSQL lee **los 120 000 renglones** (`Seq Scan`) y descarta 119 648 para quedarse
@@ -52,7 +52,7 @@ HashAggregate  (rows=3)
         Recheck Cond: ((consultado_en >= …) AND (consultado_en < …))
         ->  Bitmap Index Scan on idx_bitacora_consultado_en  (actual rows=352)
               Index Cond: ((consultado_en >= …) AND (consultado_en < …))
-Execution Time: {{T_DESPUES}} ms
+Execution Time: 0.617 ms
 ```
 
 Resultado de la consulta en ambos casos: `api` 70, `movil` 58, `web` 224 (352 en total).
@@ -64,9 +64,9 @@ Resultado de la consulta en ambos casos: `api` 70, `movil` 58, `web` 224 (352 en
 | Operador de acceso | `Seq Scan` (recorre toda la tabla) | `Bitmap Index Scan` + `Bitmap Heap Scan` |
 | Renglones leídos de la tabla | 120 000 | 352 (solo los del día, en unas 290 páginas) |
 | Agregación | `Sort` + `GroupAggregate` | `HashAggregate` |
-| Tiempo de ejecución | {{T_ANTES}} ms | {{T_DESPUES}} ms |
+| Tiempo de ejecución | 12.019 ms | 0.617 ms |
 
-**Mejora: {{MEJORA}} veces más rápida** (tiempo antes ÷ tiempo después).
+**Mejora: unas 19.5 veces más rápida** (12.019 ms ÷ 0.617 ms).
 
 En palabras simples: el índice es una lista ordenada por fecha que apunta a cada renglón.
 PostgreSQL busca en ella el rango del 15 de marzo, marca en un *mapa de bits* qué páginas de la tabla
@@ -87,7 +87,7 @@ GROUP BY origen;
 ```
 
 Pregunta lo mismo y devuelve las mismas 352 filas, pero el plan vuelve a ser **`Seq Scan`**
-({{T_FUNCION}} ms). **Por qué:** el índice guarda `consultado_en` tal cual, y aquí la columna está
+(55.823 ms). **Por qué:** el índice guarda `consultado_en` tal cual, y aquí la columna está
 dentro de una función (`date_trunc(… AT TIME ZONE …)`). PostgreSQL tendría que calcular esa función
 en cada renglón para compararla, así que no puede buscar en el índice. Hay dos soluciones: escribir
 la condición como rango sobre la columna sin transformar (la consulta original) o crear un índice de
@@ -101,16 +101,25 @@ toda la tabla en orden es más barato que saltar del índice a la tabla 115 000 
 
 | | Sin índice | Con índice |
 |---|---|---|
-| Espacio | tabla: {{TAM_TABLA}} | + índice: **{{TAM_INDICE}}** |
-| `INSERT` masivo de 100 000 renglones | {{INS_SIN}} ms | {{INS_CON}} ms |
-| Crear el índice | — | {{T_CREAR}} ms |
+| Espacio | tabla: 7368 kB | + índice: **2656 kB (36 % del tamaño de la tabla)** |
+| `INSERT` masivo de 100 000 renglones | 1139 ms | 1141 ms |
+| Crear el índice | — | 75.8 ms |
 
-Los dos `INSERT` también activan el disparador por sentencia `trg_consultas_totales_ins` (ejercicio 4.2), con el mismo costo en ambas mediciones. Cada `INSERT` debe además agregar la nueva fecha en su lugar dentro del índice, por eso la carga
-masiva tarda más ({{INS_PORC}} % en esta medición). Los dos `INSERT` se hacen dentro de
+Cada `INSERT` con índice debe además agregar la nueva fecha en su lugar dentro del índice. **En esta
+medición la diferencia fue mínima (1139 ms contra 1141 ms, +0.2 %), dentro de la variación normal entre
+corridas.** La razón es que las 100 000 fechas de prueba son consecutivas y posteriores a todas las
+existentes, así que siempre se agregan al final del índice B-tree, que es el caso más barato. Casi todo
+el tiempo se va en escribir los renglones de la tabla y el registro de transacciones (WAL). Con fechas
+desordenadas, o con varios índices sobre la tabla, el costo sería mayor. El costo que sí se ve claramente es
+el **espacio**: 2656 kB más, un 36 % del tamaño de la tabla.
+
+Los dos `INSERT` se hacen dentro de
 `BEGIN … ROLLBACK` y después se ejecuta `VACUUM ANALYZE`, para no dejar datos de prueba ni
 renglones muertos que alteren las mediciones. En una carga masiva real conviene borrar el índice,
-cargar los datos y volver a crearlo, porque construirlo una sola vez ({{T_CREAR}} ms) es más barato
+cargar los datos y volver a crearlo, porque construirlo una sola vez (75.8 ms) es más barato
 que actualizarlo renglón por renglón.
 
+> Medición tomada con las migraciones 001 a 021, antes de crear los disparadores del ejercicio 4.2.
+>
 > `EXPLAIN` no es parte de ANSI SQL: la forma del plan y los tiempos cambian con cada gestor,
 > versión y máquina. Los tiempos de este documento son los del contenedor de PostgreSQL 18.

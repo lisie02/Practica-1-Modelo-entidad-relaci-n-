@@ -79,7 +79,7 @@ puede expresar con un `CHECK`, porque involucra dos tablas.
   renglones que afectó la sentencia; el disparador los agrupa por producto y hace **un solo `UPDATE`
   por producto**.
 - **Carga masiva de 100 000 renglones:** en la prueba, una sola sentencia con 100 000 renglones tardó
-  unos {{T_CARGA}} ms con el disparador incluido, y lo cuadró todo. Con un disparador **por renglón**,
+  unos 2035 ms (2 s) con el disparador incluido, y lo cuadró todo. Con un disparador **por renglón**,
   serían 100 000 `UPDATE` sobre solo 10 renglones de `producto`: cada uno deja una versión muerta del
   renglón (que después debe limpiar `VACUUM`), y dos cargas simultáneas se bloquearían esperando el
   mismo renglón de producto.
