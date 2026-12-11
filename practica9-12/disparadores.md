@@ -86,4 +86,55 @@ puede expresar con un `CHECK`, porque involucra dos tablas.
 
 ## Ejercicio 4.1. El dato derivado de la Práctica 5.1 (`grupos.inscritos`)
 
-*(Se completa con los datos de `universidad_avanzada` revisados para 2027-1.)*
+- Script: [`universidad/4.1-inscritos-disparadores.sql`](universidad/4.1-inscritos-disparadores.sql),
+  ejecutado por [`universidad/correr.sh`](universidad/correr.sh) (perfil `universidad` de `compose.yaml`).
+- Gestor: MariaDB 11.4 (dialecto MySQL), con los datos revisados para 2027-1.
+- Salida: [`evidencias/3.2-4.1-universidad.txt`](evidencias/3.2-4.1-universidad.txt).
+- **Se trabaja en una copia, `universidad_copia`** (hecha con `mariadb-dump`). En la base original,
+  `inscritos` es la cifra oficial de control escolar y la usa la pregunta 36.
+
+**Decisión:** en la copia, `inscritos` significa «renglones de `inscripciones` del grupo», contando
+todos los estados.
+
+**1. Recalcular.** Antes, los **24 grupos** estaban descuadrados: por ejemplo, CS101-A decía 35
+inscritos y tenía 2 renglones, porque la cifra oficial cuenta alumnos que no están en esta base de
+ejemplo. Se ejecutó `UPDATE grupos g SET inscritos = (SELECT COUNT(*) FROM inscripciones i WHERE
+i.id_grupo = g.id_grupo)`, y después quedaron **0 descuadrados**.
+
+**2. Disparadores** (todos `AFTER … FOR EACH ROW`; MariaDB/MySQL no tiene disparadores por sentencia):
+
+| Operación | Disparador | Efecto |
+|---|---|---|
+| Alta | `trg_insc_alta` (AFTER INSERT) | `inscritos + 1` en el grupo nuevo |
+| Baja | `trg_insc_baja` (AFTER DELETE) | `inscritos − 1` en el grupo anterior |
+| Cambio de grupo | `trg_insc_cambio_grupo` (AFTER UPDATE) | Si cambió `id_grupo`: −1 al anterior y +1 al nuevo |
+
+**3. Verificación después de cada operación** (estudiante 2021-001, grupo A = 1 y grupo B = 2;
+todo dentro de una transacción con `ROLLBACK`):
+
+| Operación | inscritos A | inscritos B | grupos descuadrados |
+|---|---:|---:|---:|
+| Antes | 2 | 0 | 0 |
+| a) Alta en A | 3 | — | **0** |
+| b) Cambio de A a B | 2 | 1 | **0** |
+| c) Baja de B | — | 0 | **0** |
+
+**4. Experimento d (borrar el estudiante 2022-001).** Primero se borran sus tutorías (`ON DELETE
+RESTRICT`) y luego el estudiante. Sus 3 inscripciones (grupos 7, 8 y 17) se borran por
+`ON DELETE CASCADE`. **En MariaDB/MySQL las acciones de llave foránea no activan disparadores**, así que
+`trg_insc_baja` no se ejecutó y quedaron **3 grupos descuadrados**:
+
+| grupo | inscritos | renglones reales |
+|---|---:|---:|
+| 7 CS301-A | 2 | 1 |
+| 8 CS302-A | 2 | 1 |
+| 17 SE301-A | 1 | 0 |
+
+**Corrección:** se agregó `trg_est_baja_ajusta_grupos`, un `BEFORE DELETE ON estudiantes` que, antes
+de que la cascada borre las inscripciones, resta a cada grupo cuántas inscripciones tenía ese
+estudiante. Al repetir el experimento quedaron **0 grupos descuadrados**.
+
+**Comparación con PostgreSQL:** en PostgreSQL las acciones referenciales sí activan los disparadores
+de la tabla hija (se implementan como disparadores internos), así que el mismo experimento no deja
+grupos descuadrados y no necesita el disparador adicional. Es la diferencia que reporta el PDF entre
+MySQL 9.7 y PostgreSQL 18.

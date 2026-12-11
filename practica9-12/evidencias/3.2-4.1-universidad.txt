@@ -1,0 +1,673 @@
+﻿docker :  Network practica3-git_default Creating 
+En línea: 2 Carácter: 1
++ docker compose --profile universidad up --abort-on-container-exit --e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network practica3-git_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network practica3-git_default Created 
+ Container practica3-git-mariadb-1 Creating 
+ Container practica3-git-mariadb-1 Created 
+ Container practica3-git-universidad-runner-1 Creating 
+ Container practica3-git-universidad-runner-1 Created 
+Attaching to mariadb-1, universidad-runner-1
+ Container practica3-git-mariadb-1 Starting 
+ Container practica3-git-mariadb-1 Started 
+ Container practica3-git-mariadb-1 Waiting 
+mariadb-1  | 2026-12-11 05:05:15+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.4.14+maria~ubu2404 started.
+mariadb-1  | 2026-12-11 05:05:16+00:00 [Warn] [Entrypoint]: /sys/fs/cgroup///memory.pressure not writable, 
+functionality unavailable to MariaDB
+mariadb-1  | 2026-12-11 05:05:16+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+mariadb-1  | 2026-12-11 05:05:16+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.4.14+maria~ubu2404 started.
+mariadb-1  | 2026-12-11 05:05:16+00:00 [Note] [Entrypoint]: Initializing database files
+mariadb-1  | 2026-12-11  5:05:17 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl 
+kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl 
+kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11 05:05:18+00:00 [Note] [Entrypoint]: Database files initialized
+mariadb-1  | 2026-12-11 05:05:18+00:00 [Note] [Entrypoint]: Starting temporary server
+mariadb-1  | 2026-12-11 05:05:18+00:00 [Note] [Entrypoint]: Waiting for server startup
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] Starting MariaDB 11.4.14-MariaDB-ubu2404 source revision 
+e6b2d842af869e102809e31cf3d00ee897e60a86 server_uid xB8EP553WbKElrajng+rveD5kpQ= as process 99
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Compressed tables use zlib 1.3
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Number of transaction pools: 1
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Using AVX512 instructions
+mariadb-1  | 2026-12-11  5:05:18 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl 
+kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl 
+kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Using Linux native AIO
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Completed initialization of buffer pool
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: End of log at LSN=45819
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Opened 3 undo tablespaces
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the 
+file full; Please wait ...
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] InnoDB: log sequence number 45819; transaction id 14
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] Plugin 'FEEDBACK' is disabled.
+mariadb-1  | 2026-12-11  5:05:18 0 [Note] Plugin 'wsrep-provider' is disabled.
+mariadb-1  | 2026-12-11  5:05:21 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+mariadb-1  | 2026-12-11  5:05:21 0 [Note] mariadbd: ready for connections.
+mariadb-1  | Version: '11.4.14-MariaDB-ubu2404'  socket: '/run/mysqld/mysqld.sock'  port: 0  mariadb.org binary 
+distribution
+mariadb-1  | 2026-12-11 05:05:21+00:00 [Note] [Entrypoint]: Temporary server started.
+mariadb-1  | 2026-12-11 05:05:22+00:00 [Note] [Entrypoint]: Securing system users (equivalent to running mysql_secure_installation)
+mariadb-1  | 
+mariadb-1  | 2026-12-11 05:05:22+00:00 [Note] [Entrypoint]: Stopping temporary server
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: FTS optimize thread exiting.
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Starting shutdown...
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Buffer pool(s) dump completed at 261211  5:05:22
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] Shutdown completed; log sequence number 45819; transaction id 15
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] mariadbd: Shutdown complete
+mariadb-1  | 2026-12-11 05:05:22+00:00 [Note] [Entrypoint]: Temporary server stopped
+mariadb-1  | 
+mariadb-1  | 2026-12-11 05:05:22+00:00 [Note] [Entrypoint]: MariaDB init process done. Ready for start up.
+mariadb-1  | 
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] Starting MariaDB 11.4.14-MariaDB-ubu2404 source revision 
+e6b2d842af869e102809e31cf3d00ee897e60a86 server_uid xB8EP553WbKElrajng+rveD5kpQ= as process 1
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Compressed tables use zlib 1.3
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Number of transaction pools: 1
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Using AVX512 instructions
+mariadb-1  | 2026-12-11  5:05:22 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl 
+kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl 
+kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Using Linux native AIO
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Completed initialization of buffer pool
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: End of log at LSN=45819
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Opened 3 undo tablespaces
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the 
+file full; Please wait ...
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: log sequence number 45819; transaction id 14
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] Plugin 'FEEDBACK' is disabled.
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] Plugin 'wsrep-provider' is disabled.
+mariadb-1  | 2026-12-11  5:05:22 0 [Note] InnoDB: Buffer pool(s) load completed at 261211  5:05:22
+mariadb-1  | 2026-12-11  5:05:25 0 [Note] Server socket created on IP: '0.0.0.0', port: '3306'.
+mariadb-1  | 2026-12-11  5:05:25 0 [Note] Server socket created on IP: '::', port: '3306'.
+mariadb-1  | 2026-12-11  5:05:25 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+mariadb-1  | 2026-12-11  5:05:25 0 [Note] mariadbd: ready for connections.
+mariadb-1  | Version: '11.4.14-MariaDB-ubu2404'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary 
+distribution
+ Container practica3-git-mariadb-1 Healthy 
+ Container practica3-git-universidad-runner-1 Starting 
+ Container practica3-git-universidad-runner-1 Started 
+universidad-runner-1  | == Version: 11.4.14-MariaDB-ubu2404
+universidad-runner-1  | == Cargando DDL_MySQL.sql y DML_ANSISQL.sql en universidad_avanzada
+universidad-runner-1  | Tabla	Registros
+universidad-runner-1  | departamentos	7
+universidad-runner-1  | profesores	15
+universidad-runner-1  | asignaturas	21
+universidad-runner-1  | prerequisitos	19
+universidad-runner-1  | estudiantes	15
+universidad-runner-1  | grupos	24
+universidad-runner-1  | inscripciones	31
+universidad-runner-1  | proyectos_investigacion	8
+universidad-runner-1  | colaboradores_proyecto	12
+universidad-runner-1  | publicaciones	10
+universidad-runner-1  | autores_publicacion	24
+universidad-runner-1  | tutorias	13
+universidad-runner-1  | evaluaciones_docentes	10
+universidad-runner-1  | historial_cambios_academicos	4
+universidad-runner-1  | +---------------+-------+
+universidad-runner-1  | | entidad       | total |
+universidad-runner-1  | +---------------+-------+
+universidad-runner-1  | | Departamentos |     7 |
+universidad-runner-1  | | Profesores    |    15 |
+universidad-runner-1  | | Asignaturas   |    21 |
+universidad-runner-1  | | Estudiantes   |    15 |
+universidad-runner-1  | | Grupos        |    24 |
+universidad-runner-1  | | Inscripciones |    31 |
+universidad-runner-1  | +---------------+-------+
+universidad-runner-1  | 
+universidad-runner-1  | ################ 3.2 CUESTIONARIO 21-40 ################
+universidad-runner-1  | --------------
+universidad-runner-1  | -- =====================================================================
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- Ejercicio 3.2. Preguntas 21 a 40 del cuestionario de la Practica 5.1
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- Base: universidad_avanzada (archivos revisados para 2027-1), gestor MariaDB/MySQL.
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- Regla: cuando la pregunta pide "el mas" o "la mas", la consulta devuelve TODOS los
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- empatados (se compara contra el maximo), nunca ORDER BY ... LIMIT 1.
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- =====================================================================
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 21. Lista el nombre completo de todos los profesores con su departamento
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT CONCAT(p.nombre, ' ', p.apellido) AS profesor, d.nombre AS departamento
+universidad-runner-1  | FROM profesores p
+universidad-runner-1  | LEFT JOIN departamentos d ON d.id_departamento = p.id_departamento
+universidad-runner-1  | ORDER BY p.apellido, p.nombre
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +--------------------------+-----------------------------+
+universidad-runner-1  | | profesor                 | departamento                |
+universidad-runner-1  | +--------------------------+-----------------------------+
+universidad-runner-1  | | Fernando Castro Mora     | Seguridad Informática       |
+universidad-runner-1  | | Diego Flores Núñez       | Matemáticas                 |
+universidad-runner-1  | | Ana García Martínez      | Ciencias de la Computación  |
+universidad-runner-1  | | Laura Gómez Torres       | Ingeniería de Software      |
+universidad-runner-1  | | Patricia Hernández Cruz  | Inteligencia Artificial     |
+universidad-runner-1  | | Elena Jiménez Ortiz      | Redes y Telecomunicaciones  |
+universidad-runner-1  | | María López Fernández    | Matemáticas                 |
+universidad-runner-1  | | Jorge Martín Díaz        | Sistemas de Información     |
+universidad-runner-1  | | Sofía Mendoza Cruz       | Sistemas de Información     |
+universidad-runner-1  | | Luis Pérez Rodríguez     | Ciencias de la Computación  |
+universidad-runner-1  | | Isabel Ramos Vargas      | Seguridad Informática       |
+universidad-runner-1  | | Carlos Ruiz Sánchez      | Ingeniería de Software      |
+universidad-runner-1  | | Roberto Silva Moreno     | Ciencias de la Computación  |
+universidad-runner-1  | | Miguel Torres Castillo   | Redes y Telecomunicaciones  |
+universidad-runner-1  | | Carmen Vega Ramírez      | Inteligencia Artificial     |
+universidad-runner-1  | +--------------------------+-----------------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 22. ¿Cuántos estudiantes están inscritos en asignaturas del departamento 'Ciencias de la Computación'?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(DISTINCT i.matricula_estudiante) AS total_estudiantes
+universidad-runner-1  | FROM inscripciones i
+universidad-runner-1  | JOIN grupos g        ON g.id_grupo = i.id_grupo
+universidad-runner-1  | JOIN asignaturas a   ON a.codigo = g.codigo_asignatura
+universidad-runner-1  | JOIN departamentos d ON d.id_departamento = a.id_departamento
+universidad-runner-1  | WHERE d.nombre = 'Ciencias de la Computación'
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | | total_estudiantes |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | |                 7 |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 23. Muestra todas las asignaturas con sus prerequisitos (nombre de ambas)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT a.nombre AS asignatura, pr.nombre AS prerequisito
+universidad-runner-1  | FROM prerequisitos r
+universidad-runner-1  | JOIN asignaturas a  ON a.codigo  = r.asignatura
+universidad-runner-1  | JOIN asignaturas pr ON pr.codigo = r.prerequisito
+universidad-runner-1  | ORDER BY a.codigo, pr.codigo
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +----------------------------+----------------------------------+
+universidad-runner-1  | | asignatura                 | prerequisito                     |
+universidad-runner-1  | +----------------------------+----------------------------------+
+universidad-runner-1  | | Estructuras de Datos       | Introducción a la Programación   |
+universidad-runner-1  | | Algoritmos Avanzados       | Estructuras de Datos             |
+universidad-runner-1  | | Bases de Datos             | Estructuras de Datos             |
+universidad-runner-1  | | Inteligencia Artificial    | Algoritmos Avanzados             |
+universidad-runner-1  | | Inteligencia Artificial    | Álgebra Lineal                   |
+universidad-runner-1  | | Aprendizaje Automático     | Inteligencia Artificial          |
+universidad-runner-1  | | Aprendizaje Automático     | Matemáticas Discretas            |
+universidad-runner-1  | | Deep Learning              | Aprendizaje Automático           |
+universidad-runner-1  | | Cálculo II                 | Cálculo I                        |
+universidad-runner-1  | | Álgebra Lineal             | Cálculo II                       |
+universidad-runner-1  | | Matemáticas Discretas      | Álgebra Lineal                   |
+universidad-runner-1  | | Redes Avanzadas            | Redes de Computadoras            |
+universidad-runner-1  | | Ingeniería de Software II  | Ingeniería de Software I         |
+universidad-runner-1  | | Arquitectura de Software   | Ingeniería de Software II        |
+universidad-runner-1  | | Criptografía               | Matemáticas Discretas            |
+universidad-runner-1  | | Criptografía               | Fundamentos de Seguridad         |
+universidad-runner-1  | | Ethical Hacking            | Criptografía                     |
+universidad-runner-1  | | Business Intelligence      | Bases de Datos                   |
+universidad-runner-1  | | Business Intelligence      | Sistemas de Información          |
+universidad-runner-1  | +----------------------------+----------------------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 24. ¿Cuántos profesores de categoría 'TIT' imparten grupos en semestre 2024-1?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(DISTINCT p.DNI) AS total_profesores
+universidad-runner-1  | FROM profesores p
+universidad-runner-1  | JOIN grupos g ON g.dni_profesor = p.DNI
+universidad-runner-1  | WHERE p.categoria = 'TIT' AND g.semestre = '2024-1'
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +------------------+
+universidad-runner-1  | | total_profesores |
+universidad-runner-1  | +------------------+
+universidad-runner-1  | |                6 |
+universidad-runner-1  | +------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 25. ¿Cuántos estudiantes tienen como tutor a un profesor del departamento 'Matemáticas'?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS total_estudiantes
+universidad-runner-1  | FROM estudiantes e
+universidad-runner-1  | JOIN profesores p    ON p.DNI = e.tutor_dni
+universidad-runner-1  | JOIN departamentos d ON d.id_departamento = p.id_departamento
+universidad-runner-1  | WHERE d.nombre = 'Matemáticas'
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | | total_estudiantes |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | |                 2 |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 26. ¿Cuál es el nombre del profesor con el salario más alto? (con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT CONCAT(nombre, ' ', apellido) AS profesor, salario
+universidad-runner-1  | FROM profesores
+universidad-runner-1  | WHERE salario = (SELECT MAX(salario) FROM profesores)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +--------------------------+----------+
+universidad-runner-1  | | profesor                 | salario  |
+universidad-runner-1  | +--------------------------+----------+
+universidad-runner-1  | | Patricia Hernández Cruz  | 60000.00 |
+universidad-runner-1  | +--------------------------+----------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 27. ¿Cuántos profesores ganan más que el salario promedio?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS total_profesores
+universidad-runner-1  | FROM profesores
+universidad-runner-1  | WHERE salario > (SELECT AVG(salario) FROM profesores)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +------------------+
+universidad-runner-1  | | total_profesores |
+universidad-runner-1  | +------------------+
+universidad-runner-1  | |                6 |
+universidad-runner-1  | +------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 28. ¿Cuál es el nombre del estudiante con el promedio más alto? (con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT CONCAT(nombre, ' ', apellido) AS estudiante, promedio
+universidad-runner-1  | FROM estudiantes
+universidad-runner-1  | WHERE promedio = (SELECT MAX(promedio) FROM estudiantes)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +--------------------+----------+
+universidad-runner-1  | | estudiante         | promedio |
+universidad-runner-1  | +--------------------+----------+
+universidad-runner-1  | | Carmen Flores Vega |     9.50 |
+universidad-runner-1  | +--------------------+----------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 29. ¿Cuántas asignaturas tienen más créditos totales (teoría+práctica) que el promedio?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS total_asignaturas
+universidad-runner-1  | FROM asignaturas
+universidad-runner-1  | WHERE (creditos_teoria + creditos_practica) >
+universidad-runner-1  |       (SELECT AVG(creditos_teoria + creditos_practica) FROM asignaturas)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | | total_asignaturas |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | |                 6 |
+universidad-runner-1  | +-------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 30. ¿Qué departamento tiene el mayor presupuesto? (nombre, con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT nombre, presupuesto
+universidad-runner-1  | FROM departamentos
+universidad-runner-1  | WHERE presupuesto = (SELECT MAX(presupuesto) FROM departamentos)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------------+-------------+
+universidad-runner-1  | | nombre                  | presupuesto |
+universidad-runner-1  | +-------------------------+-------------+
+universidad-runner-1  | | Inteligencia Artificial |   600000.00 |
+universidad-runner-1  | +-------------------------+-------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 31. ¿Qué departamento tiene más profesores? (nombre y cantidad, con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | --     La version de la Practica 5.1 usaba ORDER BY ... LIMIT 1: si dos departamentos
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | --     empatan, solo mostraba uno.
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | WITH conteo AS (
+universidad-runner-1  |     SELECT d.id_departamento, d.nombre, COUNT(p.DNI) AS cantidad_profesores
+universidad-runner-1  |     FROM departamentos d
+universidad-runner-1  |     JOIN profesores p ON p.id_departamento = d.id_departamento
+universidad-runner-1  |     GROUP BY d.id_departamento, d.nombre
+universidad-runner-1  | )
+universidad-runner-1  | SELECT nombre, cantidad_profesores
+universidad-runner-1  | FROM conteo
+universidad-runner-1  | WHERE cantidad_profesores = (SELECT MAX(cantidad_profesores) FROM conteo)
+universidad-runner-1  | ORDER BY nombre
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-----------------------------+---------------------+
+universidad-runner-1  | | nombre                      | cantidad_profesores |
+universidad-runner-1  | +-----------------------------+---------------------+
+universidad-runner-1  | | Ciencias de la Computación  |                   3 |
+universidad-runner-1  | +-----------------------------+---------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 32. ¿Qué profesor imparte más grupos en semestre 2024-1? (nombre completo, con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | WITH grupos_por_profesor AS (
+universidad-runner-1  |     SELECT p.DNI, CONCAT(p.nombre, ' ', p.apellido) AS profesor, COUNT(*) AS grupos
+universidad-runner-1  |     FROM profesores p
+universidad-runner-1  |     JOIN grupos g ON g.dni_profesor = p.DNI
+universidad-runner-1  |     WHERE g.semestre = '2024-1'
+universidad-runner-1  |     GROUP BY p.DNI, p.nombre, p.apellido
+universidad-runner-1  | )
+universidad-runner-1  | SELECT profesor, grupos
+universidad-runner-1  | FROM grupos_por_profesor
+universidad-runner-1  | WHERE grupos = (SELECT MAX(grupos) FROM grupos_por_profesor)
+universidad-runner-1  | ORDER BY profesor
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-----------------------+--------+
+universidad-runner-1  | | profesor              | grupos |
+universidad-runner-1  | +-----------------------+--------+
+universidad-runner-1  | | Ana García Martínez   |      4 |
+universidad-runner-1  | +-----------------------+--------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 33. ¿Cuántos estudiantes tiene cada tutor? (solo tutores con más de 2 estudiantes)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT p.DNI, CONCAT(p.nombre, ' ', p.apellido) AS tutor, COUNT(*) AS estudiantes
+universidad-runner-1  | FROM profesores p
+universidad-runner-1  | JOIN estudiantes e ON e.tutor_dni = p.DNI
+universidad-runner-1  | GROUP BY p.DNI, p.nombre, p.apellido
+universidad-runner-1  | HAVING COUNT(*) > 2
+universidad-runner-1  | ORDER BY estudiantes DESC, tutor
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +------+-----------------------+-------------+
+universidad-runner-1  | | DNI  | tutor                 | estudiantes |
+universidad-runner-1  | +------+-----------------------+-------------+
+universidad-runner-1  | | P001 | Ana García Martínez   |           3 |
+universidad-runner-1  | +------+-----------------------+-------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 34. ¿Cuál es el promedio de calificaciones finales de estudiantes aprobados?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT AVG(calificacion_final) AS promedio_aprobados,
+universidad-runner-1  |        ROUND(AVG(calificacion_final), 4) AS promedio_redondeado
+universidad-runner-1  | FROM inscripciones
+universidad-runner-1  | WHERE estado = 'Aprobado' AND calificacion_final IS NOT NULL
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +--------------------+---------------------+
+universidad-runner-1  | | promedio_aprobados | promedio_redondeado |
+universidad-runner-1  | +--------------------+---------------------+
+universidad-runner-1  | |           8.884286 |              8.8843 |
+universidad-runner-1  | +--------------------+---------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 35. ¿Cuántas asignaturas hay por cada nivel? (Básico, Intermedio, Avanzado, Especialización)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT nivel, COUNT(*) AS cantidad
+universidad-runner-1  | FROM asignaturas
+universidad-runner-1  | GROUP BY nivel
+universidad-runner-1  | ORDER BY FIELD(nivel, 'Básico', 'Intermedio', 'Avanzado', 'Especialización')
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +------------------+----------+
+universidad-runner-1  | | nivel            | cantidad |
+universidad-runner-1  | +------------------+----------+
+universidad-runner-1  | | Básico           |        4 |
+universidad-runner-1  | | Intermedio       |        8 |
+universidad-runner-1  | | Avanzado         |        7 |
+universidad-runner-1  | | Especialización  |        2 |
+universidad-runner-1  | +------------------+----------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 36. ¿Cuántos grupos están al límite o sobrecupo (inscritos >= cupo)?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | --     grupos.inscritos es la cifra oficial de control escolar: se usa esa columna.
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS grupos_al_limite_o_sobrecupo
+universidad-runner-1  | FROM grupos
+universidad-runner-1  | WHERE inscritos >= cupo
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +------------------------------+
+universidad-runner-1  | | grupos_al_limite_o_sobrecupo |
+universidad-runner-1  | +------------------------------+
+universidad-runner-1  | |                            2 |
+universidad-runner-1  | +------------------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- Detalle para comprobar:
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT codigo_asignatura, numero_grupo, semestre, inscritos, cupo
+universidad-runner-1  | FROM grupos
+universidad-runner-1  | WHERE inscritos >= cupo
+universidad-runner-1  | ORDER BY codigo_asignatura, numero_grupo
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------+--------------+----------+-----------+------+
+universidad-runner-1  | | codigo_asignatura | numero_grupo | semestre | inscritos | cupo |
+universidad-runner-1  | +-------------------+--------------+----------+-----------+------+
+universidad-runner-1  | | CS101             | B            | 2024-1   |        40 |   40 |
+universidad-runner-1  | | MA101             | B            | 2024-1   |        46 |   45 |
+universidad-runner-1  | +-------------------+--------------+----------+-----------+------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 37. ¿Cuántas asignaturas NO tienen prerequisitos?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS asignaturas_sin_prerequisitos
+universidad-runner-1  | FROM asignaturas a
+universidad-runner-1  | WHERE NOT EXISTS (SELECT 1 FROM prerequisitos r WHERE r.asignatura = a.codigo)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | | asignaturas_sin_prerequisitos |
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | |                             6 |
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 38. ¿Cuántos profesores NO imparten grupos en el semestre 2024-1?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS profesores_sin_grupos
+universidad-runner-1  | FROM profesores p
+universidad-runner-1  | WHERE NOT EXISTS (SELECT 1 FROM grupos g
+universidad-runner-1  |                   WHERE g.dni_profesor = p.DNI AND g.semestre = '2024-1')
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-----------------------+
+universidad-runner-1  | | profesores_sin_grupos |
+universidad-runner-1  | +-----------------------+
+universidad-runner-1  | |                     1 |
+universidad-runner-1  | +-----------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 39. ¿Cuántos estudiantes tienen promedio superior al promedio general?
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | SELECT COUNT(*) AS estudiantes_superior_promedio
+universidad-runner-1  | FROM estudiantes
+universidad-runner-1  | WHERE promedio > (SELECT AVG(promedio) FROM estudiantes)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | | estudiantes_superior_promedio |
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | |                             8 |
+universidad-runner-1  | +-------------------------------+
+universidad-runner-1  | --------------
+universidad-runner-1  | -- 40. ¿Cuál es la asignatura más popular (más inscripciones) en semestre 2024-1? (con empates)
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | --     Cuenta renglones de inscripciones (no grupos.inscritos).
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | --------------
+universidad-runner-1  | WITH inscripciones_por_asignatura AS (
+universidad-runner-1  |     SELECT a.codigo, a.nombre, COUNT(*) AS inscripciones
+universidad-runner-1  |     FROM asignaturas a
+universidad-runner-1  |     JOIN grupos g        ON g.codigo_asignatura = a.codigo
+universidad-runner-1  |     JOIN inscripciones i ON i.id_grupo = g.id_grupo
+universidad-runner-1  |     WHERE g.semestre = '2024-1'
+universidad-runner-1  |     GROUP BY a.codigo, a.nombre
+universidad-runner-1  | )
+universidad-runner-1  | SELECT codigo, nombre, inscripciones
+universidad-runner-1  | FROM inscripciones_por_asignatura
+universidad-runner-1  | WHERE inscripciones = (SELECT MAX(inscripciones) FROM inscripciones_por_asignatura)
+universidad-runner-1  | ORDER BY codigo
+universidad-runner-1  | --------------
+universidad-runner-1  | 
+universidad-runner-1  | +--------+----------------------+---------------+
+universidad-runner-1  | | codigo | nombre               | inscripciones |
+universidad-runner-1  | +--------+----------------------+---------------+
+universidad-runner-1  | | CS102  | Estructuras de Datos |             3 |
+universidad-runner-1  | +--------+----------------------+---------------+
+universidad-runner-1  | 
+universidad-runner-1  | ################ 4.1 COPIA universidad_copia ################
+universidad-runner-1  | +---------------------------------------------+--------+
+universidad-runner-1  | | paso                                        | grupos |
+universidad-runner-1  | +---------------------------------------------+--------+
+universidad-runner-1  | | 0) ANTES de recalcular: grupos descuadrados |     24 |
+universidad-runner-1  | +---------------------------------------------+--------+
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | | id_grupo | codigo_asignatura | numero_grupo | semestre | inscritos | inscripciones_reales |
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | |        1 | CS101             | A            | 2024-1   |        35 |                    2 |
+universidad-runner-1  | |        2 | CS101             | B            | 2024-1   |        40 |                    0 |
+universidad-runner-1  | |        3 | CS102             | A            | 2024-1   |        30 |                    2 |
+universidad-runner-1  | |        4 | CS102             | B            | 2024-1   |        28 |                    1 |
+universidad-runner-1  | |        5 | CS201             | A            | 2024-1   |        25 |                    2 |
+universidad-runner-1  | |        6 | CS202             | A            | 2024-1   |        32 |                    2 |
+universidad-runner-1  | |        7 | CS301             | A            | 2024-1   |        20 |                    2 |
+universidad-runner-1  | |        8 | CS302             | A            | 2024-1   |        15 |                    2 |
+universidad-runner-1  | |        9 | CS401             | A            | 2024-1   |        12 |                    2 |
+universidad-runner-1  | |       10 | MA101             | A            | 2024-1   |        40 |                    2 |
+universidad-runner-1  | |       11 | MA101             | B            | 2024-1   |        46 |                    0 |
+universidad-runner-1  | |       12 | MA102             | A            | 2024-1   |        35 |                    2 |
+universidad-runner-1  | |       13 | MA201             | A            | 2024-1   |        30 |                    1 |
+universidad-runner-1  | |       14 | MA301             | A            | 2024-1   |        22 |                    0 |
+universidad-runner-1  | |       15 | SE201             | A            | 2024-1   |        30 |                    1 |
+universidad-runner-1  | |       16 | SE202             | A            | 2024-1   |        25 |                    1 |
+universidad-runner-1  | |       17 | SE301             | A            | 2024-1   |        18 |                    1 |
+universidad-runner-1  | |       18 | SI201             | A            | 2024-1   |        28 |                    1 |
+universidad-runner-1  | |       19 | SI301             | A            | 2024-1   |        20 |                    1 |
+universidad-runner-1  | |       20 | NET201            | A            | 2024-1   |        27 |                    2 |
+universidad-runner-1  | |       21 | NET301            | A            | 2024-1   |        15 |                    1 |
+universidad-runner-1  | |       22 | SEC201            | A            | 2024-1   |        25 |                    1 |
+universidad-runner-1  | |       23 | SEC301            | A            | 2024-1   |        16 |                    1 |
+universidad-runner-1  | |       24 | SEC401            | A            | 2024-1   |        10 |                    1 |
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | +--------------------------+---------------------+
+universidad-runner-1  | | paso                     | grupos_descuadrados |
+universidad-runner-1  | +--------------------------+---------------------+
+universidad-runner-1  | | 1) DESPUES de recalcular |                   0 |
+universidad-runner-1  | +--------------------------+---------------------+
+universidad-runner-1  | +---------+---------+-------------------+
+universidad-runner-1  | | grupo_a | grupo_b | estudiante_prueba |
+universidad-runner-1  | +---------+---------+-------------------+
+universidad-runner-1  | |       1 |       2 | 2021-001          |
+universidad-runner-1  | +---------+---------+-------------------+
+universidad-runner-1  | +----------+-----------+
+universidad-runner-1  | | id_grupo | inscritos |
+universidad-runner-1  | +----------+-----------+
+universidad-runner-1  | |        1 |         2 |
+universidad-runner-1  | |        2 |         0 |
+universidad-runner-1  | +----------+-----------+
+universidad-runner-1  | +-----------------------+-------------+---------------------+
+universidad-runner-1  | | operacion             | inscritos_a | grupos_descuadrados |
+universidad-runner-1  | +-----------------------+-------------+---------------------+
+universidad-runner-1  | | a) ALTA en el grupo A |           3 |                   0 |
+universidad-runner-1  | +-----------------------+-------------+---------------------+
+universidad-runner-1  | +----------------------------+-------------+-------------+---------------------+
+universidad-runner-1  | | operacion                  | inscritos_a | inscritos_b | grupos_descuadrados |
+universidad-runner-1  | +----------------------------+-------------+-------------+---------------------+
+universidad-runner-1  | | b) CAMBIO del grupo A al B |           2 |           1 |                   0 |
+universidad-runner-1  | +----------------------------+-------------+-------------+---------------------+
+universidad-runner-1  | +---------------------+-------------+---------------------+
+universidad-runner-1  | | operacion           | inscritos_b | grupos_descuadrados |
+universidad-runner-1  | +---------------------+-------------+---------------------+
+universidad-runner-1  | | c) BAJA del grupo B |           0 |                   0 |
+universidad-runner-1  | +---------------------+-------------+---------------------+
+universidad-runner-1  | +----------+----------+-----------+
+universidad-runner-1  | | paso     | id_grupo | inscritos |
+universidad-runner-1  | +----------+----------+-----------+
+universidad-runner-1  | | d) ANTES |        7 |         2 |
+universidad-runner-1  | | d) ANTES |        8 |         2 |
+universidad-runner-1  | | d) ANTES |       17 |         1 |
+universidad-runner-1  | +----------+----------+-----------+
+universidad-runner-1  | +-----------------------------------------------+--------+
+universidad-runner-1  | | paso                                          | grupos |
+universidad-runner-1  | +-----------------------------------------------+--------+
+universidad-runner-1  | | d) DESPUES, SIN corregir: grupos descuadrados |      3 |
+universidad-runner-1  | +-----------------------------------------------+--------+
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | | id_grupo | codigo_asignatura | numero_grupo | semestre | inscritos | inscripciones_reales |
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | |        7 | CS301             | A            | 2024-1   |         2 |                    1 |
+universidad-runner-1  | |        8 | CS302             | A            | 2024-1   |         2 |                    1 |
+universidad-runner-1  | |       17 | SE301             | A            | 2024-1   |         1 |                    0 |
+universidad-runner-1  | +----------+-------------------+--------------+----------+-----------+----------------------+
+universidad-runner-1  | +-----------------------------------------------------------------+--------+
+universidad-runner-1  | | paso                                                            | grupos |
+universidad-runner-1  | +-----------------------------------------------------------------+--------+
+universidad-runner-1  | | d) DESPUES, CON trg_est_baja_ajusta_grupos: grupos descuadrados |      0 |
+universidad-runner-1  | +-----------------------------------------------------------------+--------+
+universidad-runner-1  | == universidad: terminado
+
+[Kuniversidad-runner-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container practica3-git-universidad-runner-1 Stopping 
+ Container practica3-git-universidad-runner-1 Stopped 
+ Container practica3-git-mariadb-1 Stopping 
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] InnoDB: FTS optimize thread exiting.
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] InnoDB: Starting shutdown...
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] InnoDB: Buffer pool(s) dump completed at 261211  5:05:28
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] Shutdown completed; log sequence number 709241; transaction id 429
+mariadb-1             | 2026-12-11  5:05:28 0 [Note] mariadbd: Shutdown complete
+ Container practica3-git-mariadb-1 Stopped 
+
+[Kmariadb-1 exited with code 0
