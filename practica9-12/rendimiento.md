@@ -105,7 +105,7 @@ toda la tabla en orden es más barato que saltar del índice a la tabla 115 000 
 | `INSERT` masivo de 100 000 renglones | {{INS_SIN}} ms | {{INS_CON}} ms |
 | Crear el índice | — | {{T_CREAR}} ms |
 
-Cada `INSERT` debe además agregar la nueva fecha en su lugar dentro del índice, por eso la carga
+Los dos `INSERT` también activan el disparador por sentencia `trg_consultas_totales_ins` (ejercicio 4.2), con el mismo costo en ambas mediciones. Cada `INSERT` debe además agregar la nueva fecha en su lugar dentro del índice, por eso la carga
 masiva tarda más ({{INS_PORC}} % en esta medición). Los dos `INSERT` se hacen dentro de
 `BEGIN … ROLLBACK` y después se ejecuta `VACUUM ANALYZE`, para no dejar datos de prueba ni
 renglones muertos que alteren las mediciones. En una carga masiva real conviene borrar el índice,

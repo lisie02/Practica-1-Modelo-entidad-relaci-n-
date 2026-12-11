@@ -21,9 +21,13 @@
    -> migraciones/019-catalogo-ampliado.sql
    -> migraciones/020-bitacora-consultas.sql
    -> migraciones/021-indice-bitacora.sql
+   -> migraciones/022-disparadores.sql
+   -> migraciones/023-procedimientos.sql
+   -> migraciones/024-permisos-procedimientos.sql
 == 3. Conteo de renglones por tabla
            tabla            | renglones 
 ----------------------------+-----------
+ auditoria_impacto          |         0
  bitacora_consulta          |    120000
  categoria                  |         3
  categoria_3fn              |         1
@@ -43,6 +47,6 @@
  solicitud_acceso_historico |         0
  usuario_ecodata            |         5
  usuario_sesion_ecodata     |         5
-(19 rows)
+(20 rows)
 
 == Base ecodata reconstruida sin errores.

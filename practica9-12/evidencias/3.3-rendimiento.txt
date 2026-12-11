@@ -1,5 +1,5 @@
 ﻿docker :  Container practica3-git-db-1 Running 
-En línea: 12 Carácter: 1
+En línea: 8 Carácter: 1
 + docker compose run --rm runner psql -X -d ecodata -f rendimiento/3.3- ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: ( Container practica3-git-db-1 Running :String) [], RemoteException
@@ -7,8 +7,8 @@ En línea: 12 Carácter: 1
  
  Container practica3-git-db-1 Waiting 
  Container practica3-git-db-1 Healthy 
- Container practica3-git-runner-run-e80d7a0dac49 Creating 
- Container practica3-git-runner-run-e80d7a0dac49 Created 
+ Container practica3-git-runner-run-c05a04365a80 Creating 
+ Container practica3-git-runner-run-c05a04365a80 Created 
 SET
 Pager usage is off.
 === 0. Tamano de la tabla
@@ -22,21 +22,21 @@ DROP INDEX
 ANALYZE
                                                                                QUERY PLAN                                                                               
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- GroupAggregate  (cost=2735.10..2737.65 rows=3 width=12) (actual time=11.936..11.973 rows=3.00 loops=1)
+ GroupAggregate  (cost=2734.80..2737.31 rows=3 width=12) (actual time=7.586..7.614 rows=3.00 loops=1)
    Group Key: origen
    Buffers: shared hit=921
-   ->  Sort  (cost=2735.10..2735.94 rows=336 width=4) (actual time=11.903..11.919 rows=352.00 loops=1)
+   ->  Sort  (cost=2734.80..2735.63 rows=330 width=4) (actual time=7.570..7.582 rows=352.00 loops=1)
          Sort Key: origen
          Sort Method: quicksort  Memory: 25kB
          Buffers: shared hit=921
-         ->  Seq Scan on bitacora_consulta  (cost=0.00..2721.00 rows=336 width=4) (actual time=0.025..11.811 rows=352.00 loops=1)
+         ->  Seq Scan on bitacora_consulta  (cost=0.00..2721.00 rows=330 width=4) (actual time=0.029..7.512 rows=352.00 loops=1)
                Filter: ((consultado_en >= '2026-03-15 06:00:00+00'::timestamp with time zone) AND (consultado_en < '2026-03-16 06:00:00+00'::timestamp with time zone))
                Rows Removed by Filter: 119648
                Buffers: shared hit=921
  Planning:
    Buffers: shared hit=33
- Planning Time: 0.378 ms
- Execution Time: 12.019 ms
+ Planning Time: 0.224 ms
+ Execution Time: 7.642 ms
 (15 rows)
 
 === Resultado de la consulta
@@ -50,67 +50,67 @@ ANALYZE
 === 5a. Costo: INSERT masivo de 100 000 renglones SIN indice (se revierte)
 BEGIN
 DO
-psql:rendimiento/3.3-rendimiento.sql:43: NOTICE:  INSERT de 100000 renglones SIN indice: 1139 ms
 ROLLBACK
+psql:rendimiento/3.3-rendimiento.sql:43: NOTICE:  INSERT de 100000 renglones SIN indice: 1062 ms
 VACUUM
 === 2. Se crea el indice y se actualizan estadisticas
 Timing is on.
 CREATE INDEX
-Time: 75.825 ms
+Time: 63.998 ms
 Timing is off.
 ANALYZE
 === 2. DESPUES del indice: el mismo plan
                                                                                  QUERY PLAN                                                                                 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- HashAggregate  (cost=672.79..672.82 rows=3 width=12) (actual time=0.574..0.577 rows=3.00 loops=1)
+ HashAggregate  (cost=645.70..645.73 rows=3 width=12) (actual time=0.929..0.932 rows=3.00 loops=1)
    Group Key: origen
    Batches: 1  Memory Usage: 32kB
    Buffers: shared hit=291 read=4
-   ->  Bitmap Heap Scan on bitacora_consulta  (cost=7.81..671.13 rows=331 width=4) (actual time=0.099..0.482 rows=352.00 loops=1)
+   ->  Bitmap Heap Scan on bitacora_consulta  (cost=7.57..644.16 rows=308 width=4) (actual time=0.143..0.772 rows=352.00 loops=1)
          Recheck Cond: ((consultado_en >= '2026-03-15 06:00:00+00'::timestamp with time zone) AND (consultado_en < '2026-03-16 06:00:00+00'::timestamp with time zone))
          Heap Blocks: exact=291
          Buffers: shared hit=291 read=4
-         ->  Bitmap Index Scan on idx_bitacora_consultado_en  (cost=0.00..7.73 rows=331 width=0) (actual time=0.059..0.059 rows=352.00 loops=1)
+         ->  Bitmap Index Scan on idx_bitacora_consultado_en  (cost=0.00..7.50 rows=308 width=0) (actual time=0.087..0.088 rows=352.00 loops=1)
                Index Cond: ((consultado_en >= '2026-03-15 06:00:00+00'::timestamp with time zone) AND (consultado_en < '2026-03-16 06:00:00+00'::timestamp with time zone))
                Index Searches: 1
                Buffers: shared read=4
  Planning:
    Buffers: shared hit=20 read=1
- Planning Time: 0.290 ms
- Execution Time: 0.617 ms
+ Planning Time: 0.624 ms
+ Execution Time: 0.990 ms
 (16 rows)
 
 === 4. Consulta que NO aprovecha el indice: la columna esta dentro de una funcion
                                                                            QUERY PLAN                                                                           
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
- GroupAggregate  (cost=3048.69..3053.22 rows=3 width=12) (actual time=55.763..55.793 rows=3.00 loops=1)
+ GroupAggregate  (cost=3048.69..3053.22 rows=3 width=12) (actual time=106.196..106.225 rows=3.00 loops=1)
    Group Key: origen
    Buffers: shared hit=921
-   ->  Sort  (cost=3048.69..3050.19 rows=600 width=4) (actual time=55.745..55.758 rows=352.00 loops=1)
+   ->  Sort  (cost=3048.69..3050.19 rows=600 width=4) (actual time=106.175..106.189 rows=352.00 loops=1)
          Sort Key: origen
          Sort Method: quicksort  Memory: 25kB
          Buffers: shared hit=921
-         ->  Seq Scan on bitacora_consulta  (cost=0.00..3021.00 rows=600 width=4) (actual time=0.809..55.665 rows=352.00 loops=1)
+         ->  Seq Scan on bitacora_consulta  (cost=0.00..3021.00 rows=600 width=4) (actual time=0.691..105.978 rows=352.00 loops=1)
                Filter: (date_trunc('day'::text, (consultado_en AT TIME ZONE 'America/Mexico_City'::text)) = '2026-03-15 00:00:00'::timestamp without time zone)
                Rows Removed by Filter: 119648
                Buffers: shared hit=921
  Planning:
    Buffers: shared hit=7
- Planning Time: 0.091 ms
- Execution Time: 55.823 ms
+ Planning Time: 0.152 ms
+ Execution Time: 106.265 ms
 (15 rows)
 
 === 4b. Tampoco conviene usarlo si el filtro abarca casi toda la tabla
                                                             QUERY PLAN                                                            
 ----------------------------------------------------------------------------------------------------------------------------------
- Aggregate  (cost=2709.09..2709.10 rows=1 width=8) (actual time=15.639..15.640 rows=1.00 loops=1)
+ Aggregate  (cost=2709.43..2709.45 rows=1 width=8) (actual time=24.769..24.771 rows=1.00 loops=1)
    Buffers: shared hit=921
-   ->  Seq Scan on bitacora_consulta  (cost=0.00..2421.00 rows=115237 width=0) (actual time=0.017..10.281 rows=115322.00 loops=1)
+   ->  Seq Scan on bitacora_consulta  (cost=0.00..2421.00 rows=115374 width=0) (actual time=0.019..17.073 rows=115322.00 loops=1)
          Filter: (consultado_en >= '2026-01-15 06:00:00+00'::timestamp with time zone)
          Rows Removed by Filter: 4678
          Buffers: shared hit=921
- Planning Time: 0.252 ms
- Execution Time: 15.674 ms
+ Planning Time: 0.134 ms
+ Execution Time: 24.808 ms
 (8 rows)
 
 === 5. Costo: tamano del indice
@@ -121,7 +121,7 @@ ANALYZE
 
 === 5b. Costo: INSERT masivo de 100 000 renglones CON indice (se revierte)
 BEGIN
+psql:rendimiento/3.3-rendimiento.sql:88: NOTICE:  INSERT de 100000 renglones CON indice: 1590 ms
 DO
 ROLLBACK
-psql:rendimiento/3.3-rendimiento.sql:88: NOTICE:  INSERT de 100000 renglones CON indice: 1141 ms
 VACUUM
