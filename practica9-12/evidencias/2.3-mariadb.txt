@@ -1,0 +1,166 @@
+﻿docker :  Container practica3-git-mariadb-1 Creating 
+En línea: 9 Carácter: 1
++ docker compose --profile portabilidad up --abort-on-container-exit -- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container prac...adb-1 Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container practica3-git-mariadb-1 Created 
+ Container practica3-git-mariadb-runner-1 Creating 
+ Container practica3-git-mariadb-runner-1 Created 
+Attaching to mariadb-1, mariadb-runner-1
+ Container practica3-git-mariadb-1 Starting 
+ Container practica3-git-mariadb-1 Started 
+ Container practica3-git-mariadb-1 Waiting 
+mariadb-1  | 2026-12-11 00:10:22+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.4.14+maria~ubu2404 started.
+mariadb-1  | 2026-12-11 00:10:23+00:00 [Warn] [Entrypoint]: /sys/fs/cgroup///memory.pressure not writable, functionality 
+unavailable to MariaDB
+mariadb-1  | 2026-12-11 00:10:23+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+mariadb-1  | 2026-12-11 00:10:23+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.4.14+maria~ubu2404 started.
+mariadb-1  | 2026-12-11 00:10:23+00:00 [Note] [Entrypoint]: Initializing database files
+mariadb-1  | 2026-12-11  0:10:23 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled 
+has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11 00:10:25+00:00 [Note] [Entrypoint]: Database files initialized
+mariadb-1  | 2026-12-11 00:10:25+00:00 [Note] [Entrypoint]: Starting temporary server
+mariadb-1  | 2026-12-11 00:10:25+00:00 [Note] [Entrypoint]: Waiting for server startup
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] Starting MariaDB 11.4.14-MariaDB-ubu2404 source revision 
+e6b2d842af869e102809e31cf3d00ee897e60a86 server_uid 4Emj8orT2yHauD8Bx2Z6MFNG4Tk= as process 100
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Compressed tables use zlib 1.3
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Number of transaction pools: 1
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Using AVX512 instructions
+mariadb-1  | 2026-12-11  0:10:25 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled 
+has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Using Linux native AIO
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Completed initialization of buffer pool
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: End of log at LSN=45819
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Opened 3 undo tablespaces
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; 
+Please wait ...
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] InnoDB: log sequence number 45819; transaction id 14
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] Plugin 'FEEDBACK' is disabled.
+mariadb-1  | 2026-12-11  0:10:25 0 [Note] Plugin 'wsrep-provider' is disabled.
+mariadb-1  | 2026-12-11  0:10:27 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+mariadb-1  | 2026-12-11  0:10:27 0 [Note] mariadbd: ready for connections.
+mariadb-1  | Version: '11.4.14-MariaDB-ubu2404'  socket: '/run/mysqld/mysqld.sock'  port: 0  mariadb.org binary distribution
+mariadb-1  | 2026-12-11 00:10:27+00:00 [Note] [Entrypoint]: Temporary server started.
+mariadb-1  | 2026-12-11 00:10:28+00:00 [Note] [Entrypoint]: Securing system users (equivalent to running mysql_secure_installation)
+mariadb-1  | 
+mariadb-1  | 2026-12-11 00:10:28+00:00 [Note] [Entrypoint]: Stopping temporary server
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: FTS optimize thread exiting.
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Starting shutdown...
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Buffer pool(s) dump completed at 261211  0:10:28
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] Shutdown completed; log sequence number 45819; transaction id 15
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] mariadbd: Shutdown complete
+mariadb-1  | 2026-12-11 00:10:28+00:00 [Note] [Entrypoint]: Temporary server stopped
+mariadb-1  | 
+mariadb-1  | 2026-12-11 00:10:28+00:00 [Note] [Entrypoint]: MariaDB init process done. Ready for start up.
+mariadb-1  | 
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] Starting MariaDB 11.4.14-MariaDB-ubu2404 source revision 
+e6b2d842af869e102809e31cf3d00ee897e60a86 server_uid 4Emj8orT2yHauD8Bx2Z6MFNG4Tk= as process 1
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Compressed tables use zlib 1.3
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Number of transaction pools: 1
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Using AVX512 instructions
+mariadb-1  | 2026-12-11  0:10:28 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled 
+has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+mariadb-1  | create_uring failed: falling back to libaio
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Using Linux native AIO
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: innodb_buffer_pool_size_max=8388608m, innodb_buffer_pool_size=128m
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Completed initialization of buffer pool
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: File system buffers for log disabled (block size=4096 bytes)
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: End of log at LSN=45819
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Opened 3 undo tablespaces
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; 
+Please wait ...
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: log sequence number 45819; transaction id 14
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] Plugin 'FEEDBACK' is disabled.
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] Plugin 'wsrep-provider' is disabled.
+mariadb-1  | 2026-12-11  0:10:28 0 [Note] InnoDB: Buffer pool(s) load completed at 261211  0:10:28
+mariadb-1  | 2026-12-11  0:10:30 0 [Note] Server socket created on IP: '0.0.0.0', port: '3306'.
+mariadb-1  | 2026-12-11  0:10:30 0 [Note] Server socket created on IP: '::', port: '3306'.
+mariadb-1  | 2026-12-11  0:10:30 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+mariadb-1  | 2026-12-11  0:10:30 0 [Note] mariadbd: ready for connections.
+mariadb-1  | Version: '11.4.14-MariaDB-ubu2404'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution
+ Container practica3-git-mariadb-1 Healthy 
+ Container practica3-git-mariadb-runner-1 Starting 
+ Container practica3-git-mariadb-runner-1 Started 
+mariadb-runner-1  | == Version del gestor
+mariadb-runner-1  | version
+mariadb-runner-1  | 11.4.14-MariaDB-ubu2404
+mariadb-runner-1  | == Esquema y datos
+mariadb-runner-1  | +-------------------+-----------+
+mariadb-runner-1  | | tabla             | renglones |
+mariadb-runner-1  | +-------------------+-----------+
+mariadb-runner-1  | | impacto_ambiental |         3 |
+mariadb-runner-1  | | producto          |         3 |
+mariadb-runner-1  | | material          |         4 |
+mariadb-runner-1  | +-------------------+-----------+
+mariadb-runner-1  | == mariadb/q1-exists.sql
+mariadb-runner-1  | +------------------------------------------+
+mariadb-runner-1  | | nombre                                   |
+mariadb-runner-1  | +------------------------------------------+
+mariadb-runner-1  | | Envase de vidrio para refresco de 355 ml |
+mariadb-runner-1  | | Lata de aluminio para refresco de 355 ml |
+mariadb-runner-1  | +------------------------------------------+
+mariadb-runner-1  | == mariadb/q2-not-exists-todos.sql
+mariadb-runner-1  | +-----------------------------------------------------------------+
+mariadb-runner-1  | | nombre                                                          |
+mariadb-runner-1  | +-----------------------------------------------------------------+
+mariadb-runner-1  | | UANL - Sustentabilidad de materiales para envasado de refrescos |
+mariadb-runner-1  | +-----------------------------------------------------------------+
+mariadb-runner-1  | == mariadb/q3-concatenacion.sql
+mariadb-runner-1  | +----------+
+mariadb-runner-1  | | etiqueta |
+mariadb-runner-1  | +----------+
+mariadb-runner-1  | |        0 |
+mariadb-runner-1  | |        0 |
+mariadb-runner-1  | |        0 |
+mariadb-runner-1  | +----------+
+mariadb-runner-1  | +-----------------------------------------------------+
+mariadb-runner-1  | | etiqueta                                            |
+mariadb-runner-1  | +-----------------------------------------------------+
+mariadb-runner-1  | | Botella PET para refresco de 355 ml (PET)           |
+mariadb-runner-1  | | Envase de vidrio para refresco de 355 ml (Vidrio)   |
+mariadb-runner-1  | | Lata de aluminio para refresco de 355 ml (Aluminio) |
+mariadb-runner-1  | +-----------------------------------------------------+
+mariadb-runner-1  | == mariadb/q4-promedio.sql
+mariadb-runner-1  | +-----------------------------------------------------------------+-----------+------------------+-----------+
+mariadb-runner-1  | | fuente                                                          | registros | energia_promedio | co2_total |
+mariadb-runner-1  | +-----------------------------------------------------------------+-----------+------------------+-----------+
+mariadb-runner-1  | | UANL - Sustentabilidad de materiales para envasado de refrescos |         3 |         4.833333 |  1.209000 |
+mariadb-runner-1  | +-----------------------------------------------------------------+-----------+------------------+-----------+
+mariadb-runner-1  | == mariadb/q5-comparacion-texto.sql
+mariadb-runner-1  | +--------+-----------+
+mariadb-runner-1  | | nombre | tipo      |
+mariadb-runner-1  | +--------+-----------+
+mariadb-runner-1  | | PET    | Pl├ístico  |
+mariadb-runner-1  | +--------+-----------+
+mariadb-runner-1  | == Portabilidad: 5 consultas ejecutadas en MariaDB.
+
+[Kmariadb-runner-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container practica3-git-mariadb-runner-1 Stopping 
+ Container practica3-git-mariadb-runner-1 Stopped 
+ Container practica3-git-mariadb-1 Stopping 
+mariadb-1         | 2026-12-11  0:10:31 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
+mariadb-1         | 2026-12-11  0:10:31 0 [Note] InnoDB: FTS optimize thread exiting.
+mariadb-1         | 2026-12-11  0:10:31 0 [Note] InnoDB: Starting shutdown...
+mariadb-1         | 2026-12-11  0:10:31 0 [Note] InnoDB: Dumping buffer pool(s) to /var/lib/mysql/ib_buffer_pool
+mariadb-1         | 2026-12-11  0:10:31 0 [Note] InnoDB: Buffer pool(s) dump completed at 261211  0:10:31
+mariadb-1         | 2026-12-11  0:10:32 0 [Note] InnoDB: Removed temporary tablespace data file: "./ibtmp1"
+mariadb-1         | 2026-12-11  0:10:32 0 [Note] Shutdown completed; log sequence number 110056; transaction id 77
+mariadb-1         | 2026-12-11  0:10:32 0 [Note] mariadbd: Shutdown complete
+ Container practica3-git-mariadb-1 Stopped 
+
+[Kmariadb-1 exited with code 0

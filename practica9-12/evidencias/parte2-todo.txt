@@ -1,0 +1,230 @@
+﻿docker :  Network practica3-git_default Creating 
+En línea: 5 Carácter: 1
++ docker compose up --abort-on-container-exit --exit-code-from runner 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network practica3-git_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network practica3-git_default Created 
+ Container practica3-git-db-1 Creating 
+ Container practica3-git-db-1 Created 
+ Container practica3-git-runner-1 Creating 
+ Container practica3-git-runner-1 Created 
+Attaching to db-1, runner-1
+ Container practica3-git-db-1 Starting 
+ Container practica3-git-db-1 Started 
+ Container practica3-git-db-1 Waiting 
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are enabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default "max_connections" ... 100
+db-1  | selecting default "shared_buffers" ... 128MB
+db-1  | selecting default time zone ... Etc/UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | syncing data to disk ... ok
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+db-1  | 
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the 
+next time you run initdb.
+db-1  | waiting for server to start....2026-12-10 23:57:01.701 UTC [54] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1  | 2026-12-10 23:57:01.705 UTC [54] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-10 23:57:01.720 UTC [60] LOG:  database system was shut down at 2026-12-10 23:57:01 UTC
+db-1  | 2026-12-10 23:57:01.728 UTC [54] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down...2026-12-10 23:57:01.837 UTC [54] LOG:  received fast shutdown request
+db-1  | .2026-12-10 23:57:01.841 UTC [54] LOG:  aborting any active transactions
+db-1  | 2026-12-10 23:57:01.844 UTC [54] LOG:  background worker "logical replication launcher" (PID 63) exited with exit code 1
+db-1  | 2026-12-10 23:57:01.844 UTC [58] LOG:  shutting down
+db-1  | 2026-12-10 23:57:01.847 UTC [58] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-10 23:57:01.864 UTC [58] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.003 s, total=0.020 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1761918, redo lsn=0/1761918
+db-1  | 2026-12-10 23:57:01.876 UTC [54] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-12-10 23:57:01.994 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled 
+by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1  | 2026-12-10 23:57:01.997 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-10 23:57:01.998 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-10 23:57:02.002 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-10 23:57:02.012 UTC [80] LOG:  database system was shut down at 2026-12-10 23:57:01 UTC
+db-1  | 2026-12-10 23:57:02.018 UTC [1] LOG:  database system is ready to accept connections
+ Container practica3-git-db-1 Healthy 
+ Container practica3-git-runner-1 Starting 
+ Container practica3-git-runner-1 Started 
+runner-1  | == 1. DROP DATABASE / CREATE DATABASE ecodata
+runner-1  | == 2. Migraciones en orden
+runner-1  |    -> migraciones/001-esquema-ecodata.sql
+runner-1  |    -> migraciones/002-datos-catalogos.sql
+runner-1  |    -> migraciones/003-datos-productos.sql
+runner-1  |    -> migraciones/004-dominios.sql
+runner-1  |    -> migraciones/005-reglas-dominio.sql
+runner-1  |    -> migraciones/006-roles-permisos.sql
+runner-1  |    -> migraciones/007-carga-envases.sql
+runner-1  |    -> migraciones/008-acciones-referenciales.sql
+runner-1  |    -> migraciones/009-borrado-logico.sql
+runner-1  |    -> migraciones/010-tabla-desnormalizada.sql
+runner-1  |    -> migraciones/011-normalizacion-3fn.sql
+runner-1  |    -> migraciones/012-usuarios-ecodata.sql
+runner-1  |    -> migraciones/013-roles-usuario-y-solicitudes.sql
+runner-1  |    -> migraciones/014-permisos-api.sql
+runner-1  |    -> migraciones/015-permisos-solicitudes-api.sql
+runner-1  |    -> migraciones/016-datos-prueba-usuarios.sql
+runner-1  |    -> migraciones/017-vistas.sql
+runner-1  |    -> migraciones/018-historico-solicitudes.sql
+runner-1  | == 3. Conteo de renglones por tabla
+runner-1  |            tabla            | renglones 
+runner-1  | ----------------------------+-----------
+runner-1  |  categoria                  |         3
+runner-1  |  categoria_3fn              |         1
+runner-1  |  fuente                     |         3
+runner-1  |  fuente_3fn                 |         1
+runner-1  |  impacto_ambiental          |         3
+runner-1  |  material                   |         4
+runner-1  |  pais                       |         1
+runner-1  |  practica_13_desnormalizada |         3
+runner-1  |  producto                   |         3
+runner-1  |  producto_3fn               |         3
+runner-1  |  producto_desechable        |         0
+runner-1  |  producto_material          |         3
+runner-1  |  producto_reutilizable      |         0
+runner-1  |  reporte_3fn                |         3
+runner-1  |  solicitud_acceso           |        10
+runner-1  |  solicitud_acceso_historico |         0
+runner-1  |  usuario_ecodata            |         5
+runner-1  |  usuario_sesion_ecodata     |         5
+runner-1  | (18 rows)
+runner-1  | 
+runner-1  | == Base ecodata reconstruida sin errores.
+runner-1  | 
+runner-1  | ################ PRUEBAS ################
+runner-1  | 
+runner-1  | ======== pruebas/2.2-vistas.sql
+runner-1  | SET
+runner-1  | --- 2.2.1 Vista de reporte: reunion de 6 tablas en una sola consulta
+runner-1  |                  producto                 | material |                             fuente                              | emisiones_co2 |     nivel_impacto     
+runner-1  | ------------------------------------------+----------+-----------------------------------------------------------------+---------------+-----------------------
+runner-1  |  Envase de vidrio para refresco de 355 ml | Vidrio   | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.813000 | Alto (caso nacional)
+runner-1  |  Lata de aluminio para refresco de 355 ml | Aluminio | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.301000 | Medio (caso nacional)
+runner-1  |  Botella PET para refresco de 355 ml      | PET      | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.095000 | Bajo (caso nacional)
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  | --- 2.2.2 Vista de seguridad, como usr_ecodata_consulta (rol de consulta de la Practica 4)
+runner-1  | SET
+runner-1  |     usuario_actual    
+runner-1  | ----------------------
+runner-1  |  usr_ecodata_consulta
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | a) Puede leer la vista (sin correo ni password_hash):
+runner-1  |  id_usuario |         nombre         |    rol     | activo |     fecha_registro     
+runner-1  | ------------+------------------------+------------+--------+------------------------
+runner-1  |           1 | Administradora EcoData | admin      | t      | 2025-09-01 16:00:00+00
+runner-1  |           2 | Capturista Uno         | capturista | t      | 2025-10-15 15:30:00+00
+runner-1  |           3 | Capturista Dos         | capturista | t      | 2025-11-20 18:00:00+00
+runner-1  |           4 | Capturista Tres        | capturista | t      | 2026-02-03 22:45:00+00
+runner-1  |           5 | Capturista Cuatro      | capturista | f      | 2026-10-05 17:10:00+00
+runner-1  | (5 rows)
+runner-1  | 
+runner-1  | b) No puede leer la tabla original:
+runner-1  | DO
+runner-1  | RESET
+runner-1  | psql:pruebas/2.2-vistas.sql:22: NOTICE:  OK: permiso denegado sobre usuario_ecodata (permission denied for table 
+usuario_ecodata)
+runner-1  | --- 2.2.3 Vista actualizable con WITH CHECK OPTION (todo se revierte al final)
+runner-1  | BEGIN
+runner-1  | a) UPDATE a traves de la vista: PostgreSQL lo acepta y cambia la tabla material
+runner-1  | UPDATE 1
+runner-1  |  id_material | nombre |      tipo      
+runner-1  | -------------+--------+----------------
+runner-1  |            1 | PET    | Pl├ístico (PET)
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | b) INSERT de un material NO reciclable: lo rechaza WITH CHECK OPTION
+runner-1  | DO
+runner-1  | c) La vista de reporte (6 tablas) NO es actualizable
+runner-1  | psql:pruebas/2.2-vistas.sql:38: NOTICE:  OK: rechazado por WITH CHECK OPTION (new row violates check option for view 
+"vista_materiales_reciclables")
+runner-1  | psql:pruebas/2.2-vistas.sql:46: NOTICE:  OK: cannot update view "vista_reporte_impacto" (SQLSTATE 55000)
+runner-1  | DO
+runner-1  | ROLLBACK
+runner-1  | --- 2.2 sin fallas
+runner-1  | 
+runner-1  | ################ EDICION EN LOTE (2.4) ################
+runner-1  | SET
+runner-1  | BEGIN
+runner-1  | === ANTES
+runner-1  | SELECT 1
+runner-1  |  activas | historico | total 
+runner-1  | ---------+-----------+-------
+runner-1  |       10 |         0 |    10
+runner-1  | (1 row)
+runner-1  | 
+runner-1  |   estado   | antes_del_corte | count 
+runner-1  | -----------+-----------------+-------
+runner-1  |  aprobada  | f               |     1
+runner-1  |  aprobada  | t               |     3
+runner-1  |  pendiente | f               |     2
+runner-1  |  pendiente | t               |     2
+runner-1  |  rechazada | f               |     1
+runner-1  |  rechazada | t               |     1
+runner-1  | (6 rows)
+runner-1  | 
+runner-1  | === 1) UPDATE: pendientes vencidas -> rechazada
+runner-1  | UPDATE 2
+runner-1  | === 2) INSERT ... SELECT: copia al historico las resueltas antes del corte
+runner-1  | INSERT 0 6
+runner-1  | === 3) DELETE con subconsulta: quita de la tabla activa lo que ya esta archivado
+runner-1  | DELETE 6
+runner-1  | === DESPUES
+runner-1  |  activas | historico | total 
+runner-1  | ---------+-----------+-------
+runner-1  |        4 |         6 |    10
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | === VERIFICACION: ningun renglon perdido ni duplicado
+runner-1  | DO
+runner-1  | psql:edicion/2.4-archivar-solicitudes.sql:74: NOTICE:  OK: 10 renglones antes = 10 despues; 0 duplicados
+runner-1  | COMMIT
+runner-1  | 
+runner-1  | == TODO TERMINO SIN ERRORES
+
+[Krunner-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container practica3-git-runner-1 Stopping 
+ Container practica3-git-runner-1 Stopped 
+ Container practica3-git-db-1 Stopping 
+db-1      | 2026-12-10 23:57:05.176 UTC [1] LOG:  received fast shutdown request
+db-1      | 2026-12-10 23:57:05.179 UTC [1] LOG:  aborting any active transactions
+db-1      | 2026-12-10 23:57:05.182 UTC [1] LOG:  background worker "logical replication launcher" (PID 83) exited with exit code 
+1
+db-1      | 2026-12-10 23:57:05.182 UTC [78] LOG:  shutting down
+db-1      | 2026-12-10 23:57:05.185 UTC [78] LOG:  checkpoint starting: shutdown immediate
+db-1      | 2026-12-10 23:57:05.365 UTC [78] LOG:  checkpoint complete: wrote 1066 buffers (6.5%), wrote 3 SLRU buffers; 0 WAL 
+file(s) added, 0 removed, 0 recycled; write=0.065 s, sync=0.102 s, total=0.183 s; sync files=383, longest=0.003 s, average=0.001 
+s; distance=4990 kB, estimate=4990 kB; lsn=0/1C412A8, redo lsn=0/1C412A8
+db-1      | 2026-12-10 23:57:05.381 UTC [1] LOG:  database system is shut down
+ Container practica3-git-db-1 Stopped 
+
+[Kdb-1 exited with code 0

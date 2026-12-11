@@ -1,0 +1,21 @@
+# Contenedor de trabajo de las Practicas 1 a 8 (base local "practica1").
+# Las credenciales se leen del archivo .env en la raiz del repositorio (no se versiona).
+# Ejecutar desde la raiz:  docker compose -f entorno/compose.yml --env-file .env up -d
+services:
+  postgres:
+    image: postgres:18
+    container_name: practica1
+
+    environment:
+      POSTGRES_USER: ${PRACTICA1_USER:-lis}
+      POSTGRES_PASSWORD: ${PRACTICA1_PASSWORD:?Define PRACTICA1_PASSWORD en el archivo .env}
+      POSTGRES_DB: escuela
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:

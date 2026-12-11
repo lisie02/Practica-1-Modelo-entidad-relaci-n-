@@ -1,26 +1,23 @@
-Archivos de sistema
-
-.DS_Store
+# Archivos de sistema
 Thumbs.db
+Desktop.ini
 
-Archivos de Visual Studio Code
-
+# VS Code      
 .vscode/
 
-Archivos temporales
+# IntelliJ
+.idea/
 
-*.tmp
-*.temp
-
-Archivos de respaldo
-
-*.bak
-*~
-
-Variables de entorno
-
-.env
-
-Logs
-
+# Logs
 *.log
+
+# Archivos temporales
+*.tmp
+
+# Python
+__pycache__/
+node_modules/
+.env
+npm-debug.log*
+.DS_Store
+ecodata_backup.dump

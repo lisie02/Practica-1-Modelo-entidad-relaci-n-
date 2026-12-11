@@ -1,0 +1,171 @@
+﻿docker :  Network practica3-git_default Creating 
+En línea: 3 Carácter: 1
++ docker compose --profile almacen up --abort-on-container-exit --exit- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network practica3-git_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network practica3-git_default Created 
+ Container practica3-git-almacen-db-1 Creating 
+ Container practica3-git-almacen-db-1 Created 
+ Container practica3-git-almacen-runner-1 Creating 
+ Container practica3-git-almacen-runner-1 Created 
+Attaching to almacen-db-1, almacen-runner-1
+ Container practica3-git-almacen-db-1 Starting 
+ Container practica3-git-almacen-db-1 Started 
+ Container practica3-git-almacen-db-1 Waiting 
+almacen-db-1  | The files belonging to this database system will be owned by user "postgres".
+almacen-db-1  | This user must also own the server process.
+almacen-db-1  | 
+almacen-db-1  | The database cluster will be initialized with locale "en_US.utf8".
+almacen-db-1  | The default database encoding has accordingly been set to "UTF8".
+almacen-db-1  | The default text search configuration will be set to "english".
+almacen-db-1  | 
+almacen-db-1  | Data page checksums are disabled.
+almacen-db-1  | 
+almacen-db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+almacen-db-1  | creating subdirectories ... ok
+almacen-db-1  | selecting dynamic shared memory implementation ... posix
+almacen-db-1  | selecting default max_connections ... 100
+almacen-db-1  | selecting default shared_buffers ... 128MB
+almacen-db-1  | selecting default time zone ... Etc/UTC
+almacen-db-1  | creating configuration files ... ok
+almacen-db-1  | running bootstrap script ... ok
+almacen-db-1  | performing post-bootstrap initialization ... ok
+almacen-db-1  | syncing data to disk ... ok
+almacen-db-1  | initdb: warning: enabling "trust" authentication for local connections
+almacen-db-1  | 
+almacen-db-1  | 
+almacen-db-1  | Success. You can now start the database server using:
+almacen-db-1  | 
+almacen-db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+almacen-db-1  | 
+almacen-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, 
+the next time you run initdb.
+almacen-db-1  | waiting for server to start....2026-12-11 01:16:10.782 UTC [55] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+almacen-db-1  | 2026-12-11 01:16:10.785 UTC [55] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+almacen-db-1  | 2026-12-11 01:16:10.796 UTC [58] LOG:  database system was shut down at 2026-12-11 01:16:10 UTC
+almacen-db-1  | 2026-12-11 01:16:10.810 UTC [55] LOG:  database system is ready to accept connections
+almacen-db-1  |  done
+almacen-db-1  | server started
+almacen-db-1  | CREATE DATABASE
+almacen-db-1  | 
+almacen-db-1  | 
+almacen-db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+almacen-db-1  | 
+almacen-db-1  | waiting for server to shut down....2026-12-11 01:16:11.032 UTC [55] LOG:  received fast shutdown request
+almacen-db-1  | 2026-12-11 01:16:11.035 UTC [55] LOG:  aborting any active transactions
+almacen-db-1  | 2026-12-11 01:16:11.040 UTC [55] LOG:  background worker "logical replication launcher" (PID 61) exited with exit code 1
+almacen-db-1  | 2026-12-11 01:16:11.041 UTC [56] LOG:  shutting down
+almacen-db-1  | 2026-12-11 01:16:11.043 UTC [56] LOG:  checkpoint starting: shutdown immediate
+almacen-db-1  | 2026-12-11 01:16:11.136 UTC [56] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.039 s, sync=0.047 s, total=0.095 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943088, redo lsn=0/1943088
+almacen-db-1  | 2026-12-11 01:16:11.144 UTC [55] LOG:  database system is shut down
+almacen-db-1  |  done
+almacen-db-1  | server stopped
+almacen-db-1  | 
+almacen-db-1  | PostgreSQL init process complete; ready for start up.
+almacen-db-1  | 
+almacen-db-1  | 2026-12-11 01:16:11.280 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, 
+compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+almacen-db-1  | 2026-12-11 01:16:11.284 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+almacen-db-1  | 2026-12-11 01:16:11.284 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+almacen-db-1  | 2026-12-11 01:16:11.291 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+almacen-db-1  | 2026-12-11 01:16:11.302 UTC [71] LOG:  database system was shut down at 2026-12-11 01:16:11 UTC
+almacen-db-1  | 2026-12-11 01:16:11.312 UTC [1] LOG:  database system is ready to accept connections
+ Container practica3-git-almacen-db-1 Healthy 
+ Container practica3-git-almacen-runner-1 Starting 
+ Container practica3-git-almacen-runner-1 Started 
+almacen-runner-1  | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: 
+https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this 
+warning.
+almacen-runner-1  | == PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+almacen-runner-1  | == DDL 01_operacional.sql
+almacen-runner-1  | == DDL 02_warehouse.sql
+almacen-runner-1  | == DDL 03_triggers.sql
+almacen-runner-1  | == Generador sintetico (semilla 42)
+almacen-runner-1  | 
+almacen-runner-1  | == Cifras del almacen para comparar con el articulo / README del proyecto
+almacen-runner-1  | obras | comunidades | filas_obra_mes | propuestas | votos
+almacen-runner-1  | ------+-------------+----------------+------------+------
+almacen-runner-1  | 1247  | 55          | 29928          | 2156       | 8723 
+almacen-runner-1  | (1 filas)
+almacen-runner-1  | 
+almacen-runner-1  | c1  | c2   | c3 | filas
+almacen-runner-1  | ----+------+----+------
+almacen-runner-1  | 500 | 2697 | 29 | 29928
+almacen-runner-1  | (1 filas)
+almacen-runner-1  | 
+almacen-runner-1  | ======================================================================
+almacen-runner-1  | a1-presupuesto-por-comunidad.sql
+almacen-runner-1  | A1. ¿Cuánto presupuesto y cuántas obras tiene cada comunidad, y en qué lugar queda?
+almacen-runner-1  | Dimensión: región (comunidad). Ventana: RANK() y SUM() OVER ().
+almacen-runner-1  | Presupuesto de cada obra = presupuesto_total de su último mes en fact_obra_mensual.
+almacen-runner-1  | ----------------------------------------------------------------------
+almacen-runner-1  | comunidad              | obras | presupuesto | lugar | porcentaje | presupuesto_total_municipio | comunidades
+almacen-runner-1  | -----------------------+-------+-------------+-------+------------+-----------------------------+------------
+almacen-runner-1  | El Cerrito             | 26    | 3600478.01  | 1     | 2.83       | 127400000.00                | 55         
+almacen-runner-1  | La Venta               | 28    | 3490904.48  | 2     | 2.74       | 127400000.00                | 55         
+almacen-runner-1  | El Capulín             | 26    | 3469064.92  | 3     | 2.72       | 127400000.00                | 55         
+almacen-runner-1  | San Pedro de los Baños | 22    | 3410027.62  | 4     | 2.68       | 127400000.00                | 55         
+almacen-runner-1  | La Cofradía            | 30    | 3279096.74  | 5     | 2.57       | 127400000.00                | 55         
+almacen-runner-1  | Santa María Nativitas  | 24    | 3193058.04  | 6     | 2.51       | 127400000.00                | 55         
+almacen-runner-1  | La Palmilla            | 23    | 3154674.02  | 7     | 2.48       | 127400000.00                | 55         
+almacen-runner-1  | El Tule                | 34    | 3105905.56  | 8     | 2.44       | 127400000.00                | 55         
+almacen-runner-1  | San José               | 24    | 3027820.69  | 9     | 2.38       | 127400000.00                | 55         
+almacen-runner-1  | La Ciénega             | 27    | 2935547.13  | 10    | 2.30       | 127400000.00                | 55         
+almacen-runner-1  | (10 filas)
+almacen-runner-1  | 
+almacen-runner-1  | ======================================================================
+almacen-runner-1  | a2-hechos-por-trimestre.sql
+almacen-runner-1  | A2. ¿Cuántos registros obra-mes hay por trimestre, cuántos con retraso, y cuántos van acumulados?
+almacen-runner-1  | Dimensión: tiempo (año y trimestre). Ventana: SUM() OVER (ORDER BY ...) acumulado.
+almacen-runner-1  | ----------------------------------------------------------------------
+almacen-runner-1  | anio | trimestre | registros_obra_mes | con_retraso | pct_retraso | acumulado
+almacen-runner-1  | -----+-----------+--------------------+-------------+-------------+----------
+almacen-runner-1  | 2024 | 1         | 3741               | 0           | 0.0         | 3741     
+almacen-runner-1  | 2024 | 2         | 3741               | 0           | 0.0         | 7482     
+almacen-runner-1  | 2024 | 3         | 3741               | 25          | 0.7         | 11223    
+almacen-runner-1  | 2024 | 4         | 3741               | 153         | 4.1         | 14964    
+almacen-runner-1  | 2025 | 1         | 3741               | 372         | 9.9         | 18705    
+almacen-runner-1  | 2025 | 2         | 3741               | 636         | 17.0        | 22446    
+almacen-runner-1  | 2025 | 3         | 3741               | 1057        | 28.3        | 26187    
+almacen-runner-1  | 2025 | 4         | 3741               | 1495        | 40.0        | 29928    
+almacen-runner-1  | (8 filas)
+almacen-runner-1  | 
+almacen-runner-1  | ======================================================================
+almacen-runner-1  | a3-anomalias-por-anio.sql
+almacen-runner-1  | A3. ¿Cuántas alertas de cada criterio de anomalía (C1 costo, C2 retraso, C3 inconsistencia)
+almacen-runner-1  | hubo cada año, y qué parte del total de cada criterio representa ese año?
+almacen-runner-1  | Dimensión: tiempo (año). Ventana: SUM() OVER (PARTITION BY criterio).
+almacen-runner-1  | ----------------------------------------------------------------------
+almacen-runner-1  | criterio               | anio | alertas | total_criterio | pct_del_criterio
+almacen-runner-1  | -----------------------+------+---------+----------------+-----------------
+almacen-runner-1  | C1 desviación de costo | 2024 | 253     | 500            | 50.6            
+almacen-runner-1  | C1 desviación de costo | 2025 | 247     | 500            | 49.4            
+almacen-runner-1  | C2 retraso             | 2024 | 58      | 2697           | 2.2             
+almacen-runner-1  | C2 retraso             | 2025 | 2639    | 2697           | 97.8            
+almacen-runner-1  | C3 inconsistencia      | 2024 | 29      | 29             | 100.0           
+almacen-runner-1  | C3 inconsistencia      | 2025 | 0       | 29             | 0.0             
+almacen-runner-1  | (6 filas)
+almacen-runner-1  | 
+almacen-runner-1  | == almacen: terminado
+
+[Kalmacen-runner-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container practica3-git-almacen-runner-1 Stopping 
+ Container practica3-git-almacen-runner-1 Stopped 
+ Container practica3-git-almacen-db-1 Stopping 
+almacen-db-1      | 2026-12-11 01:17:20.323 UTC [1] LOG:  received fast shutdown request
+almacen-db-1      | 2026-12-11 01:17:20.326 UTC [1] LOG:  aborting any active transactions
+almacen-db-1      | 2026-12-11 01:17:20.329 UTC [1] LOG:  background worker "logical replication launcher" (PID 74) exited with 
+exit code 1
+almacen-db-1      | 2026-12-11 01:17:20.330 UTC [69] LOG:  shutting down
+almacen-db-1      | 2026-12-11 01:17:20.332 UTC [69] LOG:  checkpoint starting: shutdown immediate
+almacen-db-1      | 2026-12-11 01:17:20.442 UTC [69] LOG:  checkpoint complete: wrote 3868 buffers (23.6%); 0 WAL file(s) added, 
+0 removed, 4 recycled; write=0.038 s, sync=0.057 s, total=0.113 s; sync files=302, longest=0.003 s, average=0.001 s; 
+distance=59375 kB, estimate=59375 kB; lsn=0/533ECC0, redo lsn=0/533ECC0
+almacen-db-1      | 2026-12-11 01:17:20.450 UTC [1] LOG:  database system is shut down
+ Container practica3-git-almacen-db-1 Stopped 
+
+[Kalmacen-db-1 exited with code 0

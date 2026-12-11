@@ -1,0 +1,52 @@
+﻿== 1. DROP DATABASE / CREATE DATABASE ecodata
+== 2. Migraciones en orden
+   -> migraciones/001-esquema-ecodata.sql
+   -> migraciones/002-datos-catalogos.sql
+   -> migraciones/003-datos-productos.sql
+   -> migraciones/004-dominios.sql
+   -> migraciones/005-reglas-dominio.sql
+   -> migraciones/006-roles-permisos.sql
+   -> migraciones/007-carga-envases.sql
+   -> migraciones/008-acciones-referenciales.sql
+   -> migraciones/009-borrado-logico.sql
+   -> migraciones/010-tabla-desnormalizada.sql
+   -> migraciones/011-normalizacion-3fn.sql
+   -> migraciones/012-usuarios-ecodata.sql
+   -> migraciones/013-roles-usuario-y-solicitudes.sql
+   -> migraciones/014-permisos-api.sql
+   -> migraciones/015-permisos-solicitudes-api.sql
+   -> migraciones/016-datos-prueba-usuarios.sql
+   -> migraciones/017-vistas.sql
+   -> migraciones/018-historico-solicitudes.sql
+   -> migraciones/019-catalogo-ampliado.sql
+   -> migraciones/020-bitacora-consultas.sql
+   -> migraciones/021-indice-bitacora.sql
+   -> migraciones/022-disparadores.sql
+   -> migraciones/023-procedimientos.sql
+   -> migraciones/024-permisos-procedimientos.sql
+== 3. Conteo de renglones por tabla
+           tabla            | renglones 
+----------------------------+-----------
+ auditoria_impacto          |         0
+ bitacora_consulta          |    120000
+ categoria                  |         3
+ categoria_3fn              |         1
+ fuente                     |         3
+ fuente_3fn                 |         1
+ impacto_ambiental          |         3
+ material                   |         8
+ pais                       |         1
+ practica_13_desnormalizada |         3
+ producto                   |        10
+ producto_3fn               |         3
+ producto_desechable        |         3
+ producto_material          |        12
+ producto_reutilizable      |         4
+ reporte_3fn                |         3
+ solicitud_acceso           |        10
+ solicitud_acceso_historico |         0
+ usuario_ecodata            |         5
+ usuario_sesion_ecodata     |         5
+(20 rows)
+
+== Base ecodata reconstruida sin errores.
