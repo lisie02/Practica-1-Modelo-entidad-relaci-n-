@@ -1,5 +1,5 @@
 ﻿docker :  Network practica3-git_default Creating 
-En línea: 3 Carácter: 1
+En línea: 5 Carácter: 1
 + docker compose up --abort-on-container-exit --exit-code-from runner 2 ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: ( Network practica3-git_default Creating :String) [], RemoteException
@@ -32,45 +32,44 @@ db-1  | selecting default time zone ... Etc/UTC
 db-1  | creating configuration files ... ok
 db-1  | running bootstrap script ... ok
 db-1  | performing post-bootstrap initialization ... ok
-db-1  | syncing data to disk ... ok
 db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the 
+next time you run initdb.
+db-1  | syncing data to disk ... ok
 db-1  | 
 db-1  | 
 db-1  | Success. You can now start the database server using:
 db-1  | 
 db-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
 db-1  | 
-db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the 
-next time you run initdb.
-db-1  | waiting for server to start....2026-12-11 00:14:14.403 UTC [52] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
-db-1  | 2026-12-11 00:14:14.406 UTC [52] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-db-1  | 2026-12-11 00:14:14.416 UTC [58] LOG:  database system was shut down at 2026-12-11 00:14:14 UTC
-db-1  | 2026-12-11 00:14:14.422 UTC [52] LOG:  database system is ready to accept connections
+db-1  | waiting for server to start....2026-12-11 00:28:36.381 UTC [60] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1  | 2026-12-11 00:28:36.384 UTC [60] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-11 00:28:36.395 UTC [66] LOG:  database system was shut down at 2026-12-11 00:28:35 UTC
+db-1  | 2026-12-11 00:28:36.415 UTC [60] LOG:  database system is ready to accept connections
 db-1  |  done
 db-1  | server started
 db-1  | 
 db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
 db-1  | 
-db-1  | waiting for server to shut down....2026-12-11 00:14:14.546 UTC [52] LOG:  received fast shutdown request
-db-1  | 2026-12-11 00:14:14.548 UTC [52] LOG:  aborting any active transactions
-db-1  | 2026-12-11 00:14:14.551 UTC [52] LOG:  background worker "logical replication launcher" (PID 61) exited with exit code 1
-db-1  | 2026-12-11 00:14:14.552 UTC [56] LOG:  shutting down
-db-1  | 2026-12-11 00:14:14.554 UTC [56] LOG:  checkpoint starting: shutdown immediate
-db-1  | 2026-12-11 00:14:14.566 UTC [56] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.015 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1761918, redo lsn=0/1761918
-db-1  | 2026-12-11 00:14:14.581 UTC [52] LOG:  database system is shut down
+db-1  | waiting for server to shut down...2026-12-11 00:28:36.550 UTC [60] LOG:  received fast shutdown request
+db-1  | .2026-12-11 00:28:36.554 UTC [60] LOG:  aborting any active transactions
+db-1  | 2026-12-11 00:28:36.556 UTC [60] LOG:  background worker "logical replication launcher" (PID 69) exited with exit code 1
+db-1  | 2026-12-11 00:28:36.563 UTC [64] LOG:  shutting down
+db-1  | 2026-12-11 00:28:36.565 UTC [64] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-11 00:28:36.579 UTC [64] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.017 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1761918, redo lsn=0/1761918
+db-1  | 2026-12-11 00:28:36.591 UTC [60] LOG:  database system is shut down
 db-1  |  done
 db-1  | server stopped
 db-1  | 
 db-1  | PostgreSQL init process complete; ready for start up.
 db-1  | 
-db-1  | 2026-12-11 00:14:14.693 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled 
+db-1  | 2026-12-11 00:28:36.702 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled 
 by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
-db-1  | 2026-12-11 00:14:14.694 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
-db-1  | 2026-12-11 00:14:14.695 UTC [1] LOG:  listening on IPv6 address "::", port 5432
-db-1  | 2026-12-11 00:14:14.701 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
-db-1  | 2026-12-11 00:14:14.714 UTC [79] LOG:  database system was shut down at 2026-12-11 00:14:14 UTC
-db-1  | 2026-12-11 00:14:14.717 UTC [80] FATAL:  the database system is starting up
-db-1  | 2026-12-11 00:14:14.727 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-11 00:28:36.703 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-11 00:28:36.704 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-11 00:28:36.710 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-11 00:28:36.721 UTC [80] LOG:  database system was shut down at 2026-12-11 00:28:36 UTC
+db-1  | 2026-12-11 00:28:36.728 UTC [1] LOG:  database system is ready to accept connections
  Container practica3-git-db-1 Healthy 
  Container practica3-git-runner-1 Starting 
  Container practica3-git-runner-1 Started 
@@ -131,27 +130,27 @@ runner-1  | ################ CONSULTAS (PARTE 3) ################
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 01-proyeccion-distinct.sql
-runner-1  | Tema: Proyecci├│n, duplicados y orden
-runner-1  | Pregunta: ┬┐Qu├® combinaciones distintas de categor├¡a y tipo de material existen en el cat├ílogo?
+runner-1  | Tema: Proyección, duplicados y orden
+runner-1  | Pregunta: ¿Qué combinaciones distintas de categoría y tipo de material existen en el catálogo?
 runner-1  | ----------------------------------------------------------------
 runner-1  |         categoria        | tipo_material 
 runner-1  | -------------------------+---------------
 runner-1  |  Envases para bebidas    | Metal
-runner-1  |  Envases para bebidas    | Pl├ístico
+runner-1  |  Envases para bebidas    | Plástico
 runner-1  |  Envases para bebidas    | Vidrio
 runner-1  |  Productos desechables   | Celulosa
-runner-1  |  Productos desechables   | Pl├ístico
-runner-1  |  Productos reutilizables | Elast├│mero
+runner-1  |  Productos desechables   | Plástico
+runner-1  |  Productos reutilizables | Elastómero
 runner-1  |  Productos reutilizables | Metal
-runner-1  |  Productos reutilizables | Pl├ístico
+runner-1  |  Productos reutilizables | Plástico
 runner-1  |  Productos reutilizables | Vidrio
 runner-1  | (9 rows)
 runner-1  | 
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 02-proyeccion-orden.sql
-runner-1  | Tema: Proyecci├│n, duplicados y orden
-runner-1  | Pregunta: ┬┐Cu├íl es el cat├ílogo de productos ordenado por categor├¡a y, dentro de cada una, por nombre?
+runner-1  | Tema: Proyección, duplicados y orden
+runner-1  | Pregunta: ¿Cuál es el catálogo de productos ordenado por categoría y, dentro de cada una, por nombre?
 runner-1  | ----------------------------------------------------------------
 runner-1  |         categoria        |                      producto                      |   marca   
 runner-1  | -------------------------+----------------------------------------------------+-----------
@@ -171,7 +170,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 03-condicion-like.sql
 runner-1  | Tema: Condiciones
-runner-1  | Pregunta: ┬┐Qu├® productos tienen ┬½acero┬╗ en su nombre?
+runner-1  | Pregunta: ¿Qué productos tienen «acero» en su nombre?
 runner-1  | ----------------------------------------------------------------
 runner-1  |                        nombre                       
 runner-1  | ----------------------------------------------------
@@ -183,7 +182,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 04-condicion-between-in.sql
 runner-1  | Tema: Condiciones
-runner-1  | Pregunta: ┬┐Qu├® solicitudes de acceso del primer semestre de 2026 siguen pendientes o fueron rechazadas?
+runner-1  | Pregunta: ¿Qué solicitudes de acceso del primer semestre de 2026 siguen pendientes o fueron rechazadas?
 runner-1  | ----------------------------------------------------------------
 runner-1  |  id_solicitud |         correo         |  estado   |   fecha    
 runner-1  | --------------+------------------------+-----------+------------
@@ -195,7 +194,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 05-condicion-null.sql
 runner-1  | Tema: Condiciones
-runner-1  | Pregunta: ┬┐De qu├® materiales no se sabe si son reciclables? (comparar = NULL con IS NULL)
+runner-1  | Pregunta: ¿De qué materiales no se sabe si son reciclables? (comparar = NULL con IS NULL)
 runner-1  | ----------------------------------------------------------------
 runner-1  |        condicion        | materiales 
 runner-1  | ------------------------+------------
@@ -206,14 +205,14 @@ runner-1  | (3 rows)
 runner-1  | 
 runner-1  |  nombre  |    tipo    | reciclable 
 runner-1  | ---------+------------+------------
-runner-1  |  Silic├│n | Elast├│mero | 
+runner-1  |  Silicón | Elastómero | 
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 06-agregadas-count.sql
 runner-1  | Tema: Funciones agregadas
-runner-1  | Pregunta: ┬┐Cu├íntos productos hay, cu├íntos tienen marca, cu├íntos precio, y cu├íntas marcas distintas?
+runner-1  | Pregunta: ¿Cuántos productos hay, cuántos tienen marca, cuántos precio, y cuántas marcas distintas?
 runner-1  | ----------------------------------------------------------------
 runner-1  |  productos | con_marca | marcas_distintas | con_precio | precio_minimo | precio_maximo 
 runner-1  | -----------+-----------+------------------+------------+---------------+---------------
@@ -224,7 +223,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 07-agregadas-nulos.sql
 runner-1  | Tema: Funciones agregadas
-runner-1  | Pregunta: ┬┐Cu├íl es el CO2 m├¡nimo, m├íximo, total y promedio por producto, y c├│mo cambia el promedio si los productos sin medici├│n cuentan como 0?
+runner-1  | Pregunta: ¿Cuál es el CO2 mínimo, máximo, total y promedio por producto, y cómo cambia el promedio si los productos sin medición cuentan como 0?
 runner-1  | ----------------------------------------------------------------
 runner-1  |  productos | con_medicion |  minimo  |  maximo  |  total   | promedio_ignora_nulos | promedio_nulos_como_cero 
 runner-1  | -----------+--------------+----------+----------+----------+-----------------------+--------------------------
@@ -234,8 +233,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 08-agrupacion-having.sql
-runner-1  | Tema: Agrupaci├│n
-runner-1  | Pregunta: ┬┐Qu├® categor├¡as tienen m├ís de 3 productos?
+runner-1  | Tema: Agrupación
+runner-1  | Pregunta: ¿Qué categorías tienen más de 3 productos?
 runner-1  | ----------------------------------------------------------------
 runner-1  |         categoria        | productos 
 runner-1  | -------------------------+-----------
@@ -245,8 +244,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 09-agrupacion-materiales.sql
-runner-1  | Tema: Agrupaci├│n
-runner-1  | Pregunta: ┬┐Qu├® materiales se usan en m├ís de un producto?
+runner-1  | Tema: Agrupación
+runner-1  | Pregunta: ¿Qué materiales se usan en más de un producto?
 runner-1  | ----------------------------------------------------------------
 runner-1  |      material     | productos 
 runner-1  | ------------------+-----------
@@ -259,8 +258,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 10-agrupacion-where-vs-having.sql
-runner-1  | Tema: Agrupaci├│n
-runner-1  | Pregunta: Entre las solicitudes presentadas en 2026, ┬┐qu├® estados tienen al menos 2? (WHERE filtra renglones, HAVING filtra grupos)
+runner-1  | Tema: Agrupación
+runner-1  | Pregunta: Entre las solicitudes presentadas en 2026, ¿qué estados tienen al menos 2? (WHERE filtra renglones, HAVING filtra grupos)
 runner-1  | ----------------------------------------------------------------
 runner-1  |   estado   | solicitudes 
 runner-1  | -----------+-------------
@@ -271,8 +270,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 11-reunion-interna.sql
-runner-1  | Tema: Reuni├│n
-runner-1  | Pregunta: ┬┐Qu├® productos tienen impacto medido y cu├ínto CO2 emiten? (reuni├│n interna)
+runner-1  | Tema: Reunión
+runner-1  | Pregunta: ¿Qué productos tienen impacto medido y cuánto CO2 emiten? (reunión interna)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                  producto                 | emisiones_co2 |     nivel_impacto     
 runner-1  | ------------------------------------------+---------------+-----------------------
@@ -284,28 +283,28 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 12-reunion-externa.sql
-runner-1  | Tema: Reuni├│n
-runner-1  | Pregunta: ┬┐Cu├íl es el CO2 de cada producto del cat├ílogo, incluyendo los que a├║n no tienen medici├│n? (reuni├│n externa)
+runner-1  | Tema: Reunión
+runner-1  | Pregunta: ¿Cuál es el CO2 de cada producto del catálogo, incluyendo los que aún no tienen medición? (reunión externa)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                       producto                      | emisiones_co2 
 runner-1  | ----------------------------------------------------+---------------
 runner-1  |  Botella PET para refresco de 355 ml                | 0.095000
 runner-1  |  Lata de aluminio para refresco de 355 ml           | 0.301000
 runner-1  |  Envase de vidrio para refresco de 355 ml           | 0.813000
-runner-1  |  Bolsa reutilizable de polipropileno                | sin medici├│n
-runner-1  |  Botella de vidrio retornable de 500 ml             | sin medici├│n
-runner-1  |  Botella reutilizable de acero inoxidable de 750 ml | sin medici├│n
-runner-1  |  Popote de papel                                    | sin medici├│n
-runner-1  |  Termo de acero inoxidable de 500 ml                | sin medici├│n
-runner-1  |  Vaso desechable de PET de 500 ml                   | sin medici├│n
-runner-1  |  Vaso desechable de unicel de 250 ml                | sin medici├│n
+runner-1  |  Bolsa reutilizable de polipropileno                | sin medición
+runner-1  |  Botella de vidrio retornable de 500 ml             | sin medición
+runner-1  |  Botella reutilizable de acero inoxidable de 750 ml | sin medición
+runner-1  |  Popote de papel                                    | sin medición
+runner-1  |  Termo de acero inoxidable de 500 ml                | sin medición
+runner-1  |  Vaso desechable de PET de 500 ml                   | sin medición
+runner-1  |  Vaso desechable de unicel de 250 ml                | sin medición
 runner-1  | (10 rows)
 runner-1  | 
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 13-reunion-misma-tabla.sql
-runner-1  | Tema: Reuni├│n
-runner-1  | Pregunta: ┬┐Qu├® pares de productos comparten al menos un material? (reuni├│n de una tabla consigo misma)
+runner-1  | Tema: Reunión
+runner-1  | Pregunta: ¿Qué pares de productos comparten al menos un material? (reunión de una tabla consigo misma)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                 producto_1                |                     producto_2                     | material_compartido 
 runner-1  | ------------------------------------------+----------------------------------------------------+---------------------
@@ -318,8 +317,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 14-reunion-tres-tablas.sql
-runner-1  | Tema: Reuni├│n
-runner-1  | Pregunta: ┬┐Qu├® productos desechables contienen un material que no es reciclable o cuya reciclabilidad se desconoce? (cuatro tablas)
+runner-1  | Tema: Reunión
+runner-1  | Pregunta: ¿Qué productos desechables contienen un material que no es reciclable o cuya reciclabilidad se desconoce? (cuatro tablas)
 runner-1  | ----------------------------------------------------------------
 runner-1  |               producto               |        material        | reciclable 
 runner-1  | -------------------------------------+------------------------+------------
@@ -330,7 +329,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 15-conjuntos-union.sql
 runner-1  | Tema: Operaciones de conjuntos
-runner-1  | Pregunta: ┬┐Cu├íntas personas distintas han tenido contacto con EcoData, ya sea como usuarios o como solicitantes? (UNION)
+runner-1  | Pregunta: ¿Cuántas personas distintas han tenido contacto con EcoData, ya sea como usuarios o como solicitantes? (UNION)
 runner-1  | ----------------------------------------------------------------
 runner-1  |  personas_distintas 
 runner-1  | --------------------
@@ -346,7 +345,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 16-conjuntos-except.sql
 runner-1  | Tema: Operaciones de conjuntos
-runner-1  | Pregunta: ┬┐Qu├® solicitantes todav├¡a no tienen cuenta de usuario? (EXCEPT)
+runner-1  | Pregunta: ¿Qué solicitantes todavía no tienen cuenta de usuario? (EXCEPT)
 runner-1  | ----------------------------------------------------------------
 runner-1  |          correo         
 runner-1  | ------------------------
@@ -362,7 +361,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 17-subconsulta-una-fila.sql
 runner-1  | Tema: Subconsultas en WHERE
-runner-1  | Pregunta: ┬┐Qu├® productos emiten m├ís CO2 que el promedio de los productos medidos? (subconsulta de una sola fila)
+runner-1  | Pregunta: ¿Qué productos emiten más CO2 que el promedio de los productos medidos? (subconsulta de una sola fila)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                   nombre                  | emisiones_co2 | promedio 
 runner-1  | ------------------------------------------+---------------+----------
@@ -373,7 +372,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 18-subconsulta-in.sql
 runner-1  | Tema: Subconsultas en WHERE
-runner-1  | Pregunta: ┬┐Qu├® productos contienen alg├║n material no reciclable o de reciclabilidad desconocida? (IN con varias filas)
+runner-1  | Pregunta: ¿Qué productos contienen algún material no reciclable o de reciclabilidad desconocida? (IN con varias filas)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                nombre                
 runner-1  | -------------------------------------
@@ -385,7 +384,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 19-subconsulta-all.sql
 runner-1  | Tema: Subconsultas en WHERE
-runner-1  | Pregunta: ┬┐Qu├® producto medido consume m├ís energ├¡a que todos los dem├ís? (>= ALL)
+runner-1  | Pregunta: ¿Qué producto medido consume más energía que todos los demás? (>= ALL)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                   nombre                  | consumo_energia 
 runner-1  | ------------------------------------------+-----------------
@@ -396,7 +395,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 20-subconsulta-from-promedio.sql
 runner-1  | Tema: Subconsultas en FROM
-runner-1  | Pregunta: ┬┐Cu├íntos materiales tiene en promedio un producto de cada categor├¡a? (promedio de un conteo)
+runner-1  | Pregunta: ¿Cuántos materiales tiene en promedio un producto de cada categoría? (promedio de un conteo)
 runner-1  | ----------------------------------------------------------------
 runner-1  |         categoria        | productos | materiales_promedio | materiales_maximo 
 runner-1  | -------------------------+-----------+---------------------+-------------------
@@ -409,7 +408,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 21-subconsulta-from-maximo.sql
 runner-1  | Tema: Subconsultas en FROM
-runner-1  | Pregunta: En cada categor├¡a, ┬┐qu├® producto(s) usan m├ís materiales? (con empates)
+runner-1  | Pregunta: En cada categoría, ¿qué producto(s) usan más materiales? (con empates)
 runner-1  | ----------------------------------------------------------------
 runner-1  |         categoria        |                      producto                      | materiales 
 runner-1  | -------------------------+----------------------------------------------------+------------
@@ -427,7 +426,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 22-correlacionada-exists.sql
 runner-1  | Tema: Subconsultas correlacionadas
-runner-1  | Pregunta: ┬┐Qu├® usuarios ten├¡an al menos una sesi├│n vigente el 10 de diciembre de 2026 a mediod├¡a? (EXISTS)
+runner-1  | Pregunta: ¿Qué usuarios tenían al menos una sesión vigente el 10 de diciembre de 2026 a mediodía? (EXISTS)
 runner-1  | ----------------------------------------------------------------
 runner-1  |          nombre         |    rol     
 runner-1  | ------------------------+------------
@@ -439,7 +438,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 23-correlacionada-not-exists.sql
 runner-1  | Tema: Subconsultas correlacionadas
-runner-1  | Pregunta: ┬┐Qu├® productos del cat├ílogo no tienen ninguna medici├│n de impacto? (NOT EXISTS)
+runner-1  | Pregunta: ¿Qué productos del catálogo no tienen ninguna medición de impacto? (NOT EXISTS)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                        nombre                       
 runner-1  | ----------------------------------------------------
@@ -456,7 +455,7 @@ runner-1  |
 runner-1  | ================================================================
 runner-1  | 24-correlacionada-todos.sql
 runner-1  | Tema: Subconsultas correlacionadas
-runner-1  | Pregunta: ┬┐En qu├® categor├¡as TODOS los productos est├ín hechos solo de materiales reciclables? (NOT EXISTS doble)
+runner-1  | Pregunta: ¿En qué categorías TODOS los productos están hechos solo de materiales reciclables? (NOT EXISTS doble)
 runner-1  | ----------------------------------------------------------------
 runner-1  |       categoria       
 runner-1  | ----------------------
@@ -466,23 +465,23 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 25-analitica-with.sql
-runner-1  | Tema: Consultas anal├¡ticas
-runner-1  | Pregunta: ┬┐Qu├® fracci├│n de los productos de cada tipo de material tiene ya una medici├│n de impacto? (expresi├│n WITH)
+runner-1  | Tema: Consultas analíticas
+runner-1  | Pregunta: ¿Qué fracción de los productos de cada tipo de material tiene ya una medición de impacto? (expresión WITH)
 runner-1  | ----------------------------------------------------------------
 runner-1  |     tipo    | productos | con_medicion | porcentaje_medido 
 runner-1  | ------------+-----------+--------------+-------------------
 runner-1  |  Vidrio     |         2 |            1 |              50.0
 runner-1  |  Metal      |         3 |            1 |              33.3
-runner-1  |  Pl├ístico   |         5 |            1 |              20.0
+runner-1  |  Plástico   |         5 |            1 |              20.0
 runner-1  |  Celulosa   |         1 |            0 |               0.0
-runner-1  |  Elast├│mero |         1 |            0 |               0.0
+runner-1  |  Elastómero |         1 |            0 |               0.0
 runner-1  | (5 rows)
 runner-1  | 
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 26-ventana-ranking.sql
-runner-1  | Tema: Consultas anal├¡ticas
-runner-1  | Pregunta: ┬┐C├│mo se clasifican los productos medidos por CO2 y qu├® porcentaje del total aporta cada uno? (RANK y SUM OVER)
+runner-1  | Tema: Consultas analíticas
+runner-1  | Pregunta: ¿Cómo se clasifican los productos medidos por CO2 y qué porcentaje del total aporta cada uno? (RANK y SUM OVER)
 runner-1  | ----------------------------------------------------------------
 runner-1  |                   nombre                  | emisiones_co2 | lugar | porcentaje_del_total 
 runner-1  | ------------------------------------------+---------------+-------+----------------------
@@ -494,8 +493,8 @@ runner-1  |
 runner-1  | 
 runner-1  | ================================================================
 runner-1  | 27-ventana-acumulado.sql
-runner-1  | Tema: Consultas anal├¡ticas
-runner-1  | Pregunta: ┬┐Cu├íntas solicitudes de acceso llegaron cada trimestre, cu├íntas van acumuladas y cu├ínto cambi├│ respecto al trimestre anterior? (SUM OVER y LAG)
+runner-1  | Tema: Consultas analíticas
+runner-1  | Pregunta: ¿Cuántas solicitudes de acceso llegaron cada trimestre, cuántas van acumuladas y cuánto cambió respecto al trimestre anterior? (SUM OVER y LAG)
 runner-1  | ----------------------------------------------------------------
 runner-1  |  trimestre | solicitudes | acumuladas | cambio 
 runner-1  | -----------+-------------+------------+--------
@@ -546,24 +545,24 @@ runner-1  |           5 | Capturista Cuatro      | capturista | f      | 2026-10
 runner-1  | (5 rows)
 runner-1  | 
 runner-1  | b) No puede leer la tabla original:
+runner-1  | psql:pruebas/2.2-vistas.sql:22: NOTICE:  OK: permiso denegado sobre usuario_ecodata (permission denied for table 
+usuario_ecodata)
 runner-1  | DO
 runner-1  | RESET
 runner-1  | --- 2.2.3 Vista actualizable con WITH CHECK OPTION (todo se revierte al final)
 runner-1  | BEGIN
 runner-1  | a) UPDATE a traves de la vista: PostgreSQL lo acepta y cambia la tabla material
-runner-1  | psql:pruebas/2.2-vistas.sql:22: NOTICE:  OK: permiso denegado sobre usuario_ecodata (permission denied for table 
-usuario_ecodata)
 runner-1  | UPDATE 1
 runner-1  |  id_material | nombre |      tipo      
 runner-1  | -------------+--------+----------------
-runner-1  |            1 | PET    | Pl├ístico (PET)
+runner-1  |            1 | PET    | Plástico (PET)
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | b) INSERT de un material NO reciclable: lo rechaza WITH CHECK OPTION
-runner-1  | psql:pruebas/2.2-vistas.sql:38: NOTICE:  OK: rechazado por WITH CHECK OPTION (new row violates check option for view 
-"vista_materiales_reciclables")
 runner-1  | DO
 runner-1  | c) La vista de reporte (6 tablas) NO es actualizable
+runner-1  | psql:pruebas/2.2-vistas.sql:38: NOTICE:  OK: rechazado por WITH CHECK OPTION (new row violates check option for view 
+"vista_materiales_reciclables")
 runner-1  | psql:pruebas/2.2-vistas.sql:46: NOTICE:  OK: cannot update view "vista_reporte_impacto" (SQLSTATE 55000)
 runner-1  | DO
 runner-1  | ROLLBACK
@@ -577,10 +576,10 @@ runner-1  | BEGIN
 runner-1  | === 4.2.1 BEFORE: rechaza mediciones de un producto desactivado
 runner-1  | UPDATE 1
 runner-1  | a) ACTUA: medicion para la bolsa desactivada -> debe rechazarse
-runner-1  | psql:pruebas/4.2-disparadores.sql:26: NOTICE:  OK, rechazada: No se puede registrar una medici├│n para "Bolsa 
-reutilizable de polipropileno": el producto est├í desactivado.
 runner-1  | DO
 runner-1  | b) NO DEBE ACTUAR: medicion para un producto activo (termo) -> se acepta
+runner-1  | psql:pruebas/4.2-disparadores.sql:26: NOTICE:  OK, rechazada: No se puede registrar una medición para "Bolsa 
+reutilizable de polipropileno": el producto está desactivado.
 runner-1  | INSERT 0 1
 runner-1  |                nombre                | consumo_energia 
 runner-1  | -------------------------------------+-----------------
@@ -627,18 +626,18 @@ runner-1  | c) Cambio de producto y borrado
 runner-1  | UPDATE 3
 runner-1  | DELETE 500
 runner-1  | d) Carga masiva de 100 000 renglones en una sola sentencia
-runner-1  | psql:pruebas/4.2-disparadores.sql:79: NOTICE:  Carga de 100000 renglones con el disparador por sentencia: 1101 ms
 runner-1  | DO
 runner-1  | Comprobacion: productos descuadrados (debe ser 0)
+runner-1  | psql:pruebas/4.2-disparadores.sql:79: NOTICE:  Carga de 100000 renglones con el disparador por sentencia: 2035 ms
 runner-1  |  productos_descuadrados 
 runner-1  | ------------------------
 runner-1  |                       0
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | DO
+runner-1  | psql:pruebas/4.2-disparadores.sql:88: NOTICE:  OK: consultas_totales cuadra con la bitacora en todos los productos
 runner-1  | ROLLBACK
 runner-1  | --- 4.2 sin fallas
-runner-1  | psql:pruebas/4.2-disparadores.sql:88: NOTICE:  OK: consultas_totales cuadra con la bitacora en todos los productos
 runner-1  | 
 runner-1  | ======== pruebas/4.3-procedimientos.sql
 runner-1  | SET
@@ -654,22 +653,22 @@ runner-1  |
 runner-1  | === 1) Llamada EXITOSA: termo con dos materiales
 runner-1  | CALL
 runner-1  | === Conteos DESPUES de la llamada exitosa (producto +1, producto_material +2, reutilizable +1)
-runner-1  | psql:pruebas/4.3-procedimientos.sql:19: NOTICE:  Producto 11 registrado: "Termo de acero inoxidable de 1 litro" 
-(reutilizable), 2 material(es).
 runner-1  |  producto | producto_material | producto_reutilizable | producto_desechable 
 runner-1  | ----------+-------------------+-----------------------+---------------------
 runner-1  |        11 |                14 |                     5 |                   3
 runner-1  | (1 row)
 runner-1  | 
+runner-1  | psql:pruebas/4.3-procedimientos.sql:19: NOTICE:  Producto 11 registrado: "Termo de acero inoxidable de 1 litro" 
+(reutilizable), 2 material(es).
 runner-1  | SELECT 1
-runner-1  | === 2) Llamada RECHAZADA: un material que no existe (Bamb├║)
+runner-1  | === 2) Llamada RECHAZADA: un material que no existe (Bambú)
 runner-1  |    Si el procedimiento ya hubiera escrito el producto, el error lo deshace.
+runner-1  | psql:pruebas/4.3-procedimientos.sql:34: NOTICE:  OK, rechazada: Material(es) no registrados en el catálogo: Bambú.
 runner-1  | DO
 runner-1  | === 3) Llamada RECHAZADA: tipo incoherente con la categoria
-runner-1  | psql:pruebas/4.3-procedimientos.sql:34: NOTICE:  OK, rechazada: Material(es) no registrados en el cat├ílogo: Bamb├║.
-runner-1  | psql:pruebas/4.3-procedimientos.sql:43: NOTICE:  OK, rechazada: Un producto de la categor├¡a "Productos desechables" 
-no puede ser de tipo reutilizable.
 runner-1  | DO
+runner-1  | psql:pruebas/4.3-procedimientos.sql:43: NOTICE:  OK, rechazada: Un producto de la categoría "Productos desechables" 
+no puede ser de tipo reutilizable.
 runner-1  | === Conteos DESPUES de las llamadas rechazadas (deben ser iguales a los de tras la exitosa)
 runner-1  |  producto | producto_material | producto_reutilizable | producto_desechable 
 runner-1  | ----------+-------------------+-----------------------+---------------------
@@ -677,8 +676,8 @@ runner-1  |        11 |                14 |                     5 |             
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | DO
-runner-1  | psql:pruebas/4.3-procedimientos.sql:52: NOTICE:  OK: las llamadas rechazadas no cambiaron ningun conteo
 runner-1  | === 4) cerrar_periodo_solicitudes (version en procedimiento del ejercicio 2.4)
+runner-1  | psql:pruebas/4.3-procedimientos.sql:52: NOTICE:  OK: las llamadas rechazadas no cambiaron ningun conteo
 runner-1  |  activas | historico 
 runner-1  | ---------+-----------
 runner-1  |       10 |         0
@@ -695,7 +694,7 @@ runner-1  |        4 |         6
 runner-1  | (1 row)
 runner-1  | 
 runner-1  |    Rechazada: fecha de corte futura
-runner-1  | psql:pruebas/4.3-procedimientos.sql:67: NOTICE:  OK, rechazada: La fecha de corte (2027-12-11 00:14:24.766875+00) no 
+runner-1  | psql:pruebas/4.3-procedimientos.sql:67: NOTICE:  OK, rechazada: La fecha de corte (2027-12-11 00:28:48.046595+00) no 
 puede ser nula ni futura.
 runner-1  | DO
 runner-1  | ROLLBACK
@@ -725,21 +724,21 @@ runner-1  |  usr_ecodata_app
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | a) INSERT directo en producto -> debe fallar
-runner-1  | DO
 runner-1  | psql:pruebas/4.4-permisos-procedimientos.sql:28: NOTICE:  OK, denegado: permission denied for table producto
+runner-1  | DO
 runner-1  | b) CALL registrar_producto -> debe funcionar (SECURITY DEFINER)
 runner-1  | CALL
 runner-1  | psql:pruebas/4.4-permisos-procedimientos.sql:32: NOTICE:  Producto 12 registrado: "Botella de vidrio con funda de 
-silic├│n" (reutilizable), 2 material(es).
+silicón" (reutilizable), 2 material(es).
 runner-1  |                  nombre                 
 runner-1  | ----------------------------------------
-runner-1  |  Botella de vidrio con funda de silic├│n
+runner-1  |  Botella de vidrio con funda de silicón
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | c) El rol de la aplicacion tampoco puede cerrar el periodo de solicitudes
-runner-1  | DO
 runner-1  | psql:pruebas/4.4-permisos-procedimientos.sql:43: NOTICE:  OK, denegado: permission denied for procedure 
 cerrar_periodo_solicitudes
+runner-1  | DO
 runner-1  | ROLLBACK
 runner-1  | --- 4.4 sin fallas
 runner-1  | 
@@ -776,8 +775,8 @@ runner-1  |        4 |         6 |    10
 runner-1  | (1 row)
 runner-1  | 
 runner-1  | === VERIFICACION: ningun renglon perdido ni duplicado
-runner-1  | psql:edicion/2.4-archivar-solicitudes.sql:74: NOTICE:  OK: 10 renglones antes = 10 despues; 0 duplicados
 runner-1  | DO
+runner-1  | psql:edicion/2.4-archivar-solicitudes.sql:74: NOTICE:  OK: 10 renglones antes = 10 despues; 0 duplicados
 runner-1  | COMMIT
 runner-1  | 
 runner-1  | == TODO TERMINO SIN ERRORES
@@ -787,16 +786,16 @@ runner-1  | == TODO TERMINO SIN ERRORES
  Container practica3-git-runner-1 Stopping 
  Container practica3-git-runner-1 Stopped 
  Container practica3-git-db-1 Stopping 
-db-1      | 2026-12-11 00:14:25.140 UTC [1] LOG:  received fast shutdown request
-db-1      | 2026-12-11 00:14:25.143 UTC [1] LOG:  aborting any active transactions
-db-1      | 2026-12-11 00:14:25.145 UTC [1] LOG:  background worker "logical replication launcher" (PID 83) exited with exit code 
+db-1      | 2026-12-11 00:28:48.509 UTC [1] LOG:  received fast shutdown request
+db-1      | 2026-12-11 00:28:48.512 UTC [1] LOG:  aborting any active transactions
+db-1      | 2026-12-11 00:28:48.515 UTC [1] LOG:  background worker "logical replication launcher" (PID 83) exited with exit code 
 1
-db-1      | 2026-12-11 00:14:25.146 UTC [77] LOG:  shutting down
-db-1      | 2026-12-11 00:14:25.149 UTC [77] LOG:  checkpoint starting: shutdown immediate
-db-1      | 2026-12-11 00:14:25.303 UTC [77] LOG:  checkpoint complete: wrote 3624 buffers (22.1%), wrote 3 SLRU buffers; 0 WAL 
-file(s) added, 0 removed, 3 recycled; write=0.084 s, sync=0.059 s, total=0.157 s; sync files=393, longest=0.004 s, average=0.001 
+db-1      | 2026-12-11 00:28:48.516 UTC [78] LOG:  shutting down
+db-1      | 2026-12-11 00:28:48.518 UTC [78] LOG:  checkpoint starting: shutdown immediate
+db-1      | 2026-12-11 00:28:48.672 UTC [78] LOG:  checkpoint complete: wrote 3624 buffers (22.1%), wrote 3 SLRU buffers; 0 WAL 
+file(s) added, 0 removed, 3 recycled; write=0.062 s, sync=0.079 s, total=0.156 s; sync files=393, longest=0.009 s, average=0.001 
 s; distance=48173 kB, estimate=48173 kB; lsn=0/466CE38, redo lsn=0/466CE38
-db-1      | 2026-12-11 00:14:25.319 UTC [1] LOG:  database system is shut down
+db-1      | 2026-12-11 00:28:48.692 UTC [1] LOG:  database system is shut down
  Container practica3-git-db-1 Stopped 
 
 [Kdb-1 exited with code 0
