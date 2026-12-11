@@ -79,3 +79,31 @@ services:
       - ./practica9-12:/trabajo:ro
     working_dir: /trabajo
     command: ["bash", "universidad/correr.sh"]
+
+  # ---- Ejercicio 3.4 (almacen asignado PublicMunicipalWorks_DWH). Perfil "almacen":
+  #   docker compose --profile almacen up --abort-on-container-exit --exit-code-from almacen-runner almacen-db almacen-runner
+  almacen-db:
+    image: postgres:16
+    profiles: ["almacen"]
+    environment:
+      POSTGRES_DB: obras_publicas
+      POSTGRES_USER: obras
+      POSTGRES_PASSWORD: ${ALMACEN_PASSWORD:-solo_desarrollo_local}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U obras -d obras_publicas"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  almacen-runner:
+    image: python:3.12-slim
+    profiles: ["almacen"]
+    depends_on:
+      almacen-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://obras:${ALMACEN_PASSWORD:-solo_desarrollo_local}@almacen-db:5432/obras_publicas
+      PYTHONIOENCODING: utf-8
+    volumes:
+      - ./practica9-12/almacen:/almacen:ro
+    command: ["bash", "-c", "pip install -q --disable-pip-version-check -r /almacen/requirements.txt && python /almacen/correr_almacen.py"]
