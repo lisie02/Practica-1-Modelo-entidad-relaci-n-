@@ -18,27 +18,31 @@
    -> migraciones/016-datos-prueba-usuarios.sql
    -> migraciones/017-vistas.sql
    -> migraciones/018-historico-solicitudes.sql
+   -> migraciones/019-catalogo-ampliado.sql
+   -> migraciones/020-bitacora-consultas.sql
+   -> migraciones/021-indice-bitacora.sql
 == 3. Conteo de renglones por tabla
            tabla            | renglones 
 ----------------------------+-----------
+ bitacora_consulta          |    120000
  categoria                  |         3
  categoria_3fn              |         1
  fuente                     |         3
  fuente_3fn                 |         1
  impacto_ambiental          |         3
- material                   |         4
+ material                   |         8
  pais                       |         1
  practica_13_desnormalizada |         3
- producto                   |         3
+ producto                   |        10
  producto_3fn               |         3
- producto_desechable        |         0
- producto_material          |         3
- producto_reutilizable      |         0
+ producto_desechable        |         3
+ producto_material          |        12
+ producto_reutilizable      |         4
  reporte_3fn                |         3
  solicitud_acceso           |        10
  solicitud_acceso_historico |         0
  usuario_ecodata            |         5
  usuario_sesion_ecodata     |         5
-(18 rows)
+(19 rows)
 
 == Base ecodata reconstruida sin errores.

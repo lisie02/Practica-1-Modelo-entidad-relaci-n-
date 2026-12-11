@@ -9,6 +9,10 @@ PSQL=(psql -X -v ON_ERROR_STOP=1 -d ecodata)
 bash scripts/reconstruir.sh
 
 echo
+echo "################ CONSULTAS (PARTE 3) ################"
+bash scripts/consultas.sh
+
+echo
 echo "################ PRUEBAS ################"
 for f in pruebas/*.sql; do
   echo

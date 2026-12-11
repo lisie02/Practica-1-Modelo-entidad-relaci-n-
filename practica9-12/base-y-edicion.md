@@ -5,7 +5,7 @@
 Un solo script, [`scripts/reconstruir.sh`](scripts/reconstruir.sh), hace todo:
 
 1. `DROP DATABASE IF EXISTS ecodata WITH (FORCE)` y `CREATE DATABASE ecodata`.
-2. Aplica en orden las migraciones de [`migraciones/`](migraciones/) (`001` a `018`) con
+2. Aplica en orden las migraciones de [`migraciones/`](migraciones/) (`001` a `021`) con
    `ON_ERROR_STOP`, así que el primer error detiene el script.
 3. Imprime el conteo de renglones de cada tabla.
 
@@ -28,19 +28,20 @@ Conteo de renglones por tabla que reportó:
 
 | tabla | renglones |
 |---|---:|
+| bitacora_consulta | 120000 |
 | categoria | 3 |
 | categoria_3fn | 1 |
 | fuente | 3 |
 | fuente_3fn | 1 |
 | impacto_ambiental | 3 |
-| material | 4 |
+| material | 8 |
 | pais | 1 |
 | practica_13_desnormalizada | 3 |
-| producto | 3 |
+| producto | 10 |
 | producto_3fn | 3 |
-| producto_desechable | 0 |
-| producto_material | 3 |
-| producto_reutilizable | 0 |
+| producto_desechable | 3 |
+| producto_material | 12 |
+| producto_reutilizable | 4 |
 | reporte_3fn | 3 |
 | solicitud_acceso | 10 |
 | solicitud_acceso_historico | 0 |
@@ -57,6 +58,8 @@ La segunda corrida da los mismos conteos que la primera: el script es repetible.
 | `016-datos-prueba-usuarios.sql` | 5 usuarios, 5 sesiones y 10 solicitudes **ficticios** (`@ejemplo.com`, hashes no válidos), con fechas fijas. |
 | `017-vistas.sql` | Las tres vistas del ejercicio 2.2 y sus permisos. |
 | `018-historico-solicitudes.sql` | Tabla `solicitud_acceso_historico` del ejercicio 2.4. |
+| `019-catalogo-ampliado.sql` | 7 productos y 4 materiales más para las consultas de la Parte 3 (sin mediciones inventadas). |
+| `020-bitacora-consultas.sql` / `021-indice-bitacora.sql` | Bitácora sintética de 120 000 consultas y su índice (ejercicio 3.3). |
 
 ## Ejercicio 2.2. Vistas
 

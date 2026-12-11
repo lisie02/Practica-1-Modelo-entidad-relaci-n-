@@ -1,0 +1,613 @@
+﻿docker :  Network practica3-git_default Creating 
+En línea: 3 Carácter: 1
++ docker compose up --abort-on-container-exit --exit-code-from runner 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network practica3-git_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network practica3-git_default Created 
+ Container practica3-git-db-1 Creating 
+ Container practica3-git-db-1 Created 
+ Container practica3-git-runner-1 Creating 
+ Container practica3-git-runner-1 Created 
+Attaching to db-1, runner-1
+ Container practica3-git-db-1 Starting 
+ Container practica3-git-db-1 Started 
+ Container practica3-git-db-1 Waiting 
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are enabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default "max_connections" ... 100
+db-1  | selecting default "shared_buffers" ... 128MB
+db-1  | selecting default time zone ... Etc/UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | syncing data to disk ... ok
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+db-1  | 
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the 
+next time you run initdb.
+db-1  | waiting for server to start....2026-12-11 00:06:11.591 UTC [60] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1  | 2026-12-11 00:06:11.595 UTC [60] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-11 00:06:11.610 UTC [66] LOG:  database system was shut down at 2026-12-11 00:06:11 UTC
+db-1  | 2026-12-11 00:06:11.616 UTC [60] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down...2026-12-11 00:06:11.757 UTC [60] LOG:  received fast shutdown request
+db-1  | .2026-12-11 00:06:11.759 UTC [60] LOG:  aborting any active transactions
+db-1  | 2026-12-11 00:06:11.764 UTC [60] LOG:  background worker "logical replication launcher" (PID 69) exited with exit code 1
+db-1  | 2026-12-11 00:06:11.764 UTC [64] LOG:  shutting down
+db-1  | 2026-12-11 00:06:11.767 UTC [64] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-12-11 00:06:11.779 UTC [64] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.015 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1761918, redo lsn=0/1761918
+db-1  | 2026-12-11 00:06:11.791 UTC [60] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-12-11 00:06:11.896 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled 
+by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+db-1  | 2026-12-11 00:06:11.897 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-11 00:06:11.897 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-11 00:06:11.902 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-11 00:06:11.911 UTC [80] LOG:  database system was shut down at 2026-12-11 00:06:11 UTC
+db-1  | 2026-12-11 00:06:11.917 UTC [1] LOG:  database system is ready to accept connections
+ Container practica3-git-db-1 Healthy 
+ Container practica3-git-runner-1 Starting 
+ Container practica3-git-runner-1 Started 
+runner-1  | == 1. DROP DATABASE / CREATE DATABASE ecodata
+runner-1  | == 2. Migraciones en orden
+runner-1  |    -> migraciones/001-esquema-ecodata.sql
+runner-1  |    -> migraciones/002-datos-catalogos.sql
+runner-1  |    -> migraciones/003-datos-productos.sql
+runner-1  |    -> migraciones/004-dominios.sql
+runner-1  |    -> migraciones/005-reglas-dominio.sql
+runner-1  |    -> migraciones/006-roles-permisos.sql
+runner-1  |    -> migraciones/007-carga-envases.sql
+runner-1  |    -> migraciones/008-acciones-referenciales.sql
+runner-1  |    -> migraciones/009-borrado-logico.sql
+runner-1  |    -> migraciones/010-tabla-desnormalizada.sql
+runner-1  |    -> migraciones/011-normalizacion-3fn.sql
+runner-1  |    -> migraciones/012-usuarios-ecodata.sql
+runner-1  |    -> migraciones/013-roles-usuario-y-solicitudes.sql
+runner-1  |    -> migraciones/014-permisos-api.sql
+runner-1  |    -> migraciones/015-permisos-solicitudes-api.sql
+runner-1  |    -> migraciones/016-datos-prueba-usuarios.sql
+runner-1  |    -> migraciones/017-vistas.sql
+runner-1  |    -> migraciones/018-historico-solicitudes.sql
+runner-1  |    -> migraciones/019-catalogo-ampliado.sql
+runner-1  |    -> migraciones/020-bitacora-consultas.sql
+runner-1  |    -> migraciones/021-indice-bitacora.sql
+runner-1  | == 3. Conteo de renglones por tabla
+runner-1  |            tabla            | renglones 
+runner-1  | ----------------------------+-----------
+runner-1  |  bitacora_consulta          |    120000
+runner-1  |  categoria                  |         3
+runner-1  |  categoria_3fn              |         1
+runner-1  |  fuente                     |         3
+runner-1  |  fuente_3fn                 |         1
+runner-1  |  impacto_ambiental          |         3
+runner-1  |  material                   |         8
+runner-1  |  pais                       |         1
+runner-1  |  practica_13_desnormalizada |         3
+runner-1  |  producto                   |        10
+runner-1  |  producto_3fn               |         3
+runner-1  |  producto_desechable        |         3
+runner-1  |  producto_material          |        12
+runner-1  |  producto_reutilizable      |         4
+runner-1  |  reporte_3fn                |         3
+runner-1  |  solicitud_acceso           |        10
+runner-1  |  solicitud_acceso_historico |         0
+runner-1  |  usuario_ecodata            |         5
+runner-1  |  usuario_sesion_ecodata     |         5
+runner-1  | (19 rows)
+runner-1  | 
+runner-1  | == Base ecodata reconstruida sin errores.
+runner-1  | 
+runner-1  | ################ CONSULTAS (PARTE 3) ################
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 01-proyeccion-distinct.sql
+runner-1  | Tema: Proyecci├│n, duplicados y orden
+runner-1  | Pregunta: ┬┐Qu├® combinaciones distintas de categor├¡a y tipo de material existen en el cat├ílogo?
+runner-1  | ----------------------------------------------------------------
+runner-1  |         categoria        | tipo_material 
+runner-1  | -------------------------+---------------
+runner-1  |  Envases para bebidas    | Metal
+runner-1  |  Envases para bebidas    | Pl├ístico
+runner-1  |  Envases para bebidas    | Vidrio
+runner-1  |  Productos desechables   | Celulosa
+runner-1  |  Productos desechables   | Pl├ístico
+runner-1  |  Productos reutilizables | Elast├│mero
+runner-1  |  Productos reutilizables | Metal
+runner-1  |  Productos reutilizables | Pl├ístico
+runner-1  |  Productos reutilizables | Vidrio
+runner-1  | (9 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 02-proyeccion-orden.sql
+runner-1  | Tema: Proyecci├│n, duplicados y orden
+runner-1  | Pregunta: ┬┐Cu├íl es el cat├ílogo de productos ordenado por categor├¡a y, dentro de cada una, por nombre?
+runner-1  | ----------------------------------------------------------------
+runner-1  |         categoria        |                      producto                      |   marca   
+runner-1  | -------------------------+----------------------------------------------------+-----------
+runner-1  |  Envases para bebidas    | Botella PET para refresco de 355 ml                | Coca-Cola
+runner-1  |  Envases para bebidas    | Envase de vidrio para refresco de 355 ml           | Coca-Cola
+runner-1  |  Envases para bebidas    | Lata de aluminio para refresco de 355 ml           | Coca-Cola
+runner-1  |  Productos desechables   | Popote de papel                                    | 
+runner-1  |  Productos desechables   | Vaso desechable de PET de 500 ml                   | 
+runner-1  |  Productos desechables   | Vaso desechable de unicel de 250 ml                | 
+runner-1  |  Productos reutilizables | Bolsa reutilizable de polipropileno                | 
+runner-1  |  Productos reutilizables | Botella de vidrio retornable de 500 ml             | Coca-Cola
+runner-1  |  Productos reutilizables | Botella reutilizable de acero inoxidable de 750 ml | 
+runner-1  |  Productos reutilizables | Termo de acero inoxidable de 500 ml                | 
+runner-1  | (10 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 03-condicion-like.sql
+runner-1  | Tema: Condiciones
+runner-1  | Pregunta: ┬┐Qu├® productos tienen ┬½acero┬╗ en su nombre?
+runner-1  | ----------------------------------------------------------------
+runner-1  |                        nombre                       
+runner-1  | ----------------------------------------------------
+runner-1  |  Botella reutilizable de acero inoxidable de 750 ml
+runner-1  |  Termo de acero inoxidable de 500 ml
+runner-1  | (2 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 04-condicion-between-in.sql
+runner-1  | Tema: Condiciones
+runner-1  | Pregunta: ┬┐Qu├® solicitudes de acceso del primer semestre de 2026 siguen pendientes o fueron rechazadas?
+runner-1  | ----------------------------------------------------------------
+runner-1  |  id_solicitud |         correo         |  estado   |   fecha    
+runner-1  | --------------+------------------------+-----------+------------
+runner-1  |             5 | pendiente1@ejemplo.com | pendiente | 2026-02-14
+runner-1  |             6 | pendiente2@ejemplo.com | pendiente | 2026-04-22
+runner-1  | (2 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 05-condicion-null.sql
+runner-1  | Tema: Condiciones
+runner-1  | Pregunta: ┬┐De qu├® materiales no se sabe si son reciclables? (comparar = NULL con IS NULL)
+runner-1  | ----------------------------------------------------------------
+runner-1  |        condicion        | materiales 
+runner-1  | ------------------------+------------
+runner-1  |  reciclable = NULL      |          0
+runner-1  |  reciclable IS NULL     |          1
+runner-1  |  reciclable IS NOT TRUE |          2
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  |  nombre  |    tipo    | reciclable 
+runner-1  | ---------+------------+------------
+runner-1  |  Silic├│n | Elast├│mero | 
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 06-agregadas-count.sql
+runner-1  | Tema: Funciones agregadas
+runner-1  | Pregunta: ┬┐Cu├íntos productos hay, cu├íntos tienen marca, cu├íntos precio, y cu├íntas marcas distintas?
+runner-1  | ----------------------------------------------------------------
+runner-1  |  productos | con_marca | marcas_distintas | con_precio | precio_minimo | precio_maximo 
+runner-1  | -----------+-----------+------------------+------------+---------------+---------------
+runner-1  |         10 |         4 |                1 |          0 |               |              
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 07-agregadas-nulos.sql
+runner-1  | Tema: Funciones agregadas
+runner-1  | Pregunta: ┬┐Cu├íl es el CO2 m├¡nimo, m├íximo, total y promedio por producto, y c├│mo cambia el promedio si los productos sin medici├│n cuentan como 0?
+runner-1  | ----------------------------------------------------------------
+runner-1  |  productos | con_medicion |  minimo  |  maximo  |  total   | promedio_ignora_nulos | promedio_nulos_como_cero 
+runner-1  | -----------+--------------+----------+----------+----------+-----------------------+--------------------------
+runner-1  |         10 |            3 | 0.095000 | 0.813000 | 1.209000 |                0.4030 |                   0.1209
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 08-agrupacion-having.sql
+runner-1  | Tema: Agrupaci├│n
+runner-1  | Pregunta: ┬┐Qu├® categor├¡as tienen m├ís de 3 productos?
+runner-1  | ----------------------------------------------------------------
+runner-1  |         categoria        | productos 
+runner-1  | -------------------------+-----------
+runner-1  |  Productos reutilizables |         4
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 09-agrupacion-materiales.sql
+runner-1  | Tema: Agrupaci├│n
+runner-1  | Pregunta: ┬┐Qu├® materiales se usan en m├ís de un producto?
+runner-1  | ----------------------------------------------------------------
+runner-1  |      material     | productos 
+runner-1  | ------------------+-----------
+runner-1  |  Acero inoxidable |         2
+runner-1  |  PET              |         2
+runner-1  |  Polipropileno    |         2
+runner-1  |  Vidrio           |         2
+runner-1  | (4 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 10-agrupacion-where-vs-having.sql
+runner-1  | Tema: Agrupaci├│n
+runner-1  | Pregunta: Entre las solicitudes presentadas en 2026, ┬┐qu├® estados tienen al menos 2? (WHERE filtra renglones, HAVING filtra grupos)
+runner-1  | ----------------------------------------------------------------
+runner-1  |   estado   | solicitudes 
+runner-1  | -----------+-------------
+runner-1  |  aprobada  |           2
+runner-1  |  pendiente |           4
+runner-1  | (2 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 11-reunion-interna.sql
+runner-1  | Tema: Reuni├│n
+runner-1  | Pregunta: ┬┐Qu├® productos tienen impacto medido y cu├ínto CO2 emiten? (reuni├│n interna)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                  producto                 | emisiones_co2 |     nivel_impacto     
+runner-1  | ------------------------------------------+---------------+-----------------------
+runner-1  |  Botella PET para refresco de 355 ml      |      0.095000 | Bajo (caso nacional)
+runner-1  |  Lata de aluminio para refresco de 355 ml |      0.301000 | Medio (caso nacional)
+runner-1  |  Envase de vidrio para refresco de 355 ml |      0.813000 | Alto (caso nacional)
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 12-reunion-externa.sql
+runner-1  | Tema: Reuni├│n
+runner-1  | Pregunta: ┬┐Cu├íl es el CO2 de cada producto del cat├ílogo, incluyendo los que a├║n no tienen medici├│n? (reuni├│n externa)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                       producto                      | emisiones_co2 
+runner-1  | ----------------------------------------------------+---------------
+runner-1  |  Botella PET para refresco de 355 ml                | 0.095000
+runner-1  |  Lata de aluminio para refresco de 355 ml           | 0.301000
+runner-1  |  Envase de vidrio para refresco de 355 ml           | 0.813000
+runner-1  |  Bolsa reutilizable de polipropileno                | sin medici├│n
+runner-1  |  Botella de vidrio retornable de 500 ml             | sin medici├│n
+runner-1  |  Botella reutilizable de acero inoxidable de 750 ml | sin medici├│n
+runner-1  |  Popote de papel                                    | sin medici├│n
+runner-1  |  Termo de acero inoxidable de 500 ml                | sin medici├│n
+runner-1  |  Vaso desechable de PET de 500 ml                   | sin medici├│n
+runner-1  |  Vaso desechable de unicel de 250 ml                | sin medici├│n
+runner-1  | (10 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 13-reunion-misma-tabla.sql
+runner-1  | Tema: Reuni├│n
+runner-1  | Pregunta: ┬┐Qu├® pares de productos comparten al menos un material? (reuni├│n de una tabla consigo misma)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                 producto_1                |                     producto_2                     | material_compartido 
+runner-1  | ------------------------------------------+----------------------------------------------------+---------------------
+runner-1  |  Termo de acero inoxidable de 500 ml      | Botella reutilizable de acero inoxidable de 750 ml | Acero inoxidable
+runner-1  |  Botella PET para refresco de 355 ml      | Vaso desechable de PET de 500 ml                   | PET
+runner-1  |  Bolsa reutilizable de polipropileno      | Botella reutilizable de acero inoxidable de 750 ml | Polipropileno
+runner-1  |  Envase de vidrio para refresco de 355 ml | Botella de vidrio retornable de 500 ml             | Vidrio
+runner-1  | (4 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 14-reunion-tres-tablas.sql
+runner-1  | Tema: Reuni├│n
+runner-1  | Pregunta: ┬┐Qu├® productos desechables contienen un material que no es reciclable o cuya reciclabilidad se desconoce? (cuatro tablas)
+runner-1  | ----------------------------------------------------------------
+runner-1  |               producto               |        material        | reciclable 
+runner-1  | -------------------------------------+------------------------+------------
+runner-1  |  Vaso desechable de unicel de 250 ml | Poliestireno expandido | f
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 15-conjuntos-union.sql
+runner-1  | Tema: Operaciones de conjuntos
+runner-1  | Pregunta: ┬┐Cu├íntas personas distintas han tenido contacto con EcoData, ya sea como usuarios o como solicitantes? (UNION)
+runner-1  | ----------------------------------------------------------------
+runner-1  |  personas_distintas 
+runner-1  | --------------------
+runner-1  |                  11
+runner-1  | (1 row)
+runner-1  | 
+runner-1  |  usuarios | solicitudes 
+runner-1  | ----------+-------------
+runner-1  |         5 |          10
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 16-conjuntos-except.sql
+runner-1  | Tema: Operaciones de conjuntos
+runner-1  | Pregunta: ┬┐Qu├® solicitantes todav├¡a no tienen cuenta de usuario? (EXCEPT)
+runner-1  | ----------------------------------------------------------------
+runner-1  |          correo         
+runner-1  | ------------------------
+runner-1  |  pendiente1@ejemplo.com
+runner-1  |  pendiente2@ejemplo.com
+runner-1  |  pendiente3@ejemplo.com
+runner-1  |  pendiente4@ejemplo.com
+runner-1  |  rechazada1@ejemplo.com
+runner-1  |  rechazada2@ejemplo.com
+runner-1  | (6 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 17-subconsulta-una-fila.sql
+runner-1  | Tema: Subconsultas en WHERE
+runner-1  | Pregunta: ┬┐Qu├® productos emiten m├ís CO2 que el promedio de los productos medidos? (subconsulta de una sola fila)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                   nombre                  | emisiones_co2 | promedio 
+runner-1  | ------------------------------------------+---------------+----------
+runner-1  |  Envase de vidrio para refresco de 355 ml |      0.813000 | 0.403000
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 18-subconsulta-in.sql
+runner-1  | Tema: Subconsultas en WHERE
+runner-1  | Pregunta: ┬┐Qu├® productos contienen alg├║n material no reciclable o de reciclabilidad desconocida? (IN con varias filas)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                nombre                
+runner-1  | -------------------------------------
+runner-1  |  Termo de acero inoxidable de 500 ml
+runner-1  |  Vaso desechable de unicel de 250 ml
+runner-1  | (2 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 19-subconsulta-all.sql
+runner-1  | Tema: Subconsultas en WHERE
+runner-1  | Pregunta: ┬┐Qu├® producto medido consume m├ís energ├¡a que todos los dem├ís? (>= ALL)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                   nombre                  | consumo_energia 
+runner-1  | ------------------------------------------+-----------------
+runner-1  |  Envase de vidrio para refresco de 355 ml |            7.60
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 20-subconsulta-from-promedio.sql
+runner-1  | Tema: Subconsultas en FROM
+runner-1  | Pregunta: ┬┐Cu├íntos materiales tiene en promedio un producto de cada categor├¡a? (promedio de un conteo)
+runner-1  | ----------------------------------------------------------------
+runner-1  |         categoria        | productos | materiales_promedio | materiales_maximo 
+runner-1  | -------------------------+-----------+---------------------+-------------------
+runner-1  |  Envases para bebidas    |         3 |                1.00 |                 1
+runner-1  |  Productos desechables   |         3 |                1.00 |                 1
+runner-1  |  Productos reutilizables |         4 |                1.50 |                 2
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 21-subconsulta-from-maximo.sql
+runner-1  | Tema: Subconsultas en FROM
+runner-1  | Pregunta: En cada categor├¡a, ┬┐qu├® producto(s) usan m├ís materiales? (con empates)
+runner-1  | ----------------------------------------------------------------
+runner-1  |         categoria        |                      producto                      | materiales 
+runner-1  | -------------------------+----------------------------------------------------+------------
+runner-1  |  Envases para bebidas    | Botella PET para refresco de 355 ml                |          1
+runner-1  |  Envases para bebidas    | Envase de vidrio para refresco de 355 ml           |          1
+runner-1  |  Envases para bebidas    | Lata de aluminio para refresco de 355 ml           |          1
+runner-1  |  Productos desechables   | Popote de papel                                    |          1
+runner-1  |  Productos desechables   | Vaso desechable de PET de 500 ml                   |          1
+runner-1  |  Productos desechables   | Vaso desechable de unicel de 250 ml                |          1
+runner-1  |  Productos reutilizables | Botella reutilizable de acero inoxidable de 750 ml |          2
+runner-1  |  Productos reutilizables | Termo de acero inoxidable de 500 ml                |          2
+runner-1  | (8 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 22-correlacionada-exists.sql
+runner-1  | Tema: Subconsultas correlacionadas
+runner-1  | Pregunta: ┬┐Qu├® usuarios ten├¡an al menos una sesi├│n vigente el 10 de diciembre de 2026 a mediod├¡a? (EXISTS)
+runner-1  | ----------------------------------------------------------------
+runner-1  |          nombre         |    rol     
+runner-1  | ------------------------+------------
+runner-1  |  Administradora EcoData | admin
+runner-1  |  Capturista Dos         | capturista
+runner-1  | (2 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 23-correlacionada-not-exists.sql
+runner-1  | Tema: Subconsultas correlacionadas
+runner-1  | Pregunta: ┬┐Qu├® productos del cat├ílogo no tienen ninguna medici├│n de impacto? (NOT EXISTS)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                        nombre                       
+runner-1  | ----------------------------------------------------
+runner-1  |  Bolsa reutilizable de polipropileno
+runner-1  |  Botella de vidrio retornable de 500 ml
+runner-1  |  Botella reutilizable de acero inoxidable de 750 ml
+runner-1  |  Popote de papel
+runner-1  |  Termo de acero inoxidable de 500 ml
+runner-1  |  Vaso desechable de PET de 500 ml
+runner-1  |  Vaso desechable de unicel de 250 ml
+runner-1  | (7 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 24-correlacionada-todos.sql
+runner-1  | Tema: Subconsultas correlacionadas
+runner-1  | Pregunta: ┬┐En qu├® categor├¡as TODOS los productos est├ín hechos solo de materiales reciclables? (NOT EXISTS doble)
+runner-1  | ----------------------------------------------------------------
+runner-1  |       categoria       
+runner-1  | ----------------------
+runner-1  |  Envases para bebidas
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 25-analitica-with.sql
+runner-1  | Tema: Consultas anal├¡ticas
+runner-1  | Pregunta: ┬┐Qu├® fracci├│n de los productos de cada tipo de material tiene ya una medici├│n de impacto? (expresi├│n WITH)
+runner-1  | ----------------------------------------------------------------
+runner-1  |     tipo    | productos | con_medicion | porcentaje_medido 
+runner-1  | ------------+-----------+--------------+-------------------
+runner-1  |  Vidrio     |         2 |            1 |              50.0
+runner-1  |  Metal      |         3 |            1 |              33.3
+runner-1  |  Pl├ístico   |         5 |            1 |              20.0
+runner-1  |  Celulosa   |         1 |            0 |               0.0
+runner-1  |  Elast├│mero |         1 |            0 |               0.0
+runner-1  | (5 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 26-ventana-ranking.sql
+runner-1  | Tema: Consultas anal├¡ticas
+runner-1  | Pregunta: ┬┐C├│mo se clasifican los productos medidos por CO2 y qu├® porcentaje del total aporta cada uno? (RANK y SUM OVER)
+runner-1  | ----------------------------------------------------------------
+runner-1  |                   nombre                  | emisiones_co2 | lugar | porcentaje_del_total 
+runner-1  | ------------------------------------------+---------------+-------+----------------------
+runner-1  |  Envase de vidrio para refresco de 355 ml |      0.813000 |     1 |                 67.2
+runner-1  |  Lata de aluminio para refresco de 355 ml |      0.301000 |     2 |                 24.9
+runner-1  |  Botella PET para refresco de 355 ml      |      0.095000 |     3 |                  7.9
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ================================================================
+runner-1  | 27-ventana-acumulado.sql
+runner-1  | Tema: Consultas anal├¡ticas
+runner-1  | Pregunta: ┬┐Cu├íntas solicitudes de acceso llegaron cada trimestre, cu├íntas van acumuladas y cu├ínto cambi├│ respecto al trimestre anterior? (SUM OVER y LAG)
+runner-1  | ----------------------------------------------------------------
+runner-1  |  trimestre | solicitudes | acumuladas | cambio 
+runner-1  | -----------+-------------+------------+--------
+runner-1  |  2025-T4   |           3 |          3 |       
+runner-1  |  2026-T1   |           2 |          5 |     -1
+runner-1  |  2026-T2   |           1 |          6 |     -1
+runner-1  |  2026-T4   |           4 |         10 |      3
+runner-1  | (4 rows)
+runner-1  | 
+runner-1  | 
+runner-1  | ################ PRUEBAS ################
+runner-1  | 
+runner-1  | ======== pruebas/2.2-vistas.sql
+runner-1  | SET
+runner-1  | --- 2.2.1 Vista de reporte: reunion de 6 tablas en una sola consulta
+runner-1  |                  producto                 | material |                             fuente                              | emisiones_co2 |     nivel_impacto     
+runner-1  | ------------------------------------------+----------+-----------------------------------------------------------------+---------------+-----------------------
+runner-1  |  Envase de vidrio para refresco de 355 ml | Vidrio   | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.813000 | Alto (caso nacional)
+runner-1  |  Lata de aluminio para refresco de 355 ml | Aluminio | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.301000 | Medio (caso nacional)
+runner-1  |  Botella PET para refresco de 355 ml      | PET      | UANL - Sustentabilidad de materiales para envasado de refrescos |      0.095000 | Bajo (caso nacional)
+runner-1  | (3 rows)
+runner-1  | 
+runner-1  | --- 2.2.2 Vista de seguridad, como usr_ecodata_consulta (rol de consulta de la Practica 4)
+runner-1  | SET
+runner-1  |     usuario_actual    
+runner-1  | ----------------------
+runner-1  |  usr_ecodata_consulta
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | a) Puede leer la vista (sin correo ni password_hash):
+runner-1  |  id_usuario |         nombre         |    rol     | activo |     fecha_registro     
+runner-1  | ------------+------------------------+------------+--------+------------------------
+runner-1  |           1 | Administradora EcoData | admin      | t      | 2025-09-01 16:00:00+00
+runner-1  |           2 | Capturista Uno         | capturista | t      | 2025-10-15 15:30:00+00
+runner-1  |           3 | Capturista Dos         | capturista | t      | 2025-11-20 18:00:00+00
+runner-1  |           4 | Capturista Tres        | capturista | t      | 2026-02-03 22:45:00+00
+runner-1  |           5 | Capturista Cuatro      | capturista | f      | 2026-10-05 17:10:00+00
+runner-1  | (5 rows)
+runner-1  | 
+runner-1  | b) No puede leer la tabla original:
+runner-1  | DO
+runner-1  | psql:pruebas/2.2-vistas.sql:22: NOTICE:  OK: permiso denegado sobre usuario_ecodata (permission denied for table 
+usuario_ecodata)
+runner-1  | RESET
+runner-1  | --- 2.2.3 Vista actualizable con WITH CHECK OPTION (todo se revierte al final)
+runner-1  | BEGIN
+runner-1  | a) UPDATE a traves de la vista: PostgreSQL lo acepta y cambia la tabla material
+runner-1  | UPDATE 1
+runner-1  |  id_material | nombre |      tipo      
+runner-1  | -------------+--------+----------------
+runner-1  |            1 | PET    | Pl├ístico (PET)
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | b) INSERT de un material NO reciclable: lo rechaza WITH CHECK OPTION
+runner-1  | psql:pruebas/2.2-vistas.sql:38: NOTICE:  OK: rechazado por WITH CHECK OPTION (new row violates check option for view 
+"vista_materiales_reciclables")
+runner-1  | DO
+runner-1  | c) La vista de reporte (6 tablas) NO es actualizable
+runner-1  | psql:pruebas/2.2-vistas.sql:46: NOTICE:  OK: cannot update view "vista_reporte_impacto" (SQLSTATE 55000)
+runner-1  | DO
+runner-1  | ROLLBACK
+runner-1  | --- 2.2 sin fallas
+runner-1  | 
+runner-1  | ################ EDICION EN LOTE (2.4) ################
+runner-1  | SET
+runner-1  | BEGIN
+runner-1  | === ANTES
+runner-1  | SELECT 1
+runner-1  |  activas | historico | total 
+runner-1  | ---------+-----------+-------
+runner-1  |       10 |         0 |    10
+runner-1  | (1 row)
+runner-1  | 
+runner-1  |   estado   | antes_del_corte | count 
+runner-1  | -----------+-----------------+-------
+runner-1  |  aprobada  | f               |     1
+runner-1  |  aprobada  | t               |     3
+runner-1  |  pendiente | f               |     2
+runner-1  |  pendiente | t               |     2
+runner-1  |  rechazada | f               |     1
+runner-1  |  rechazada | t               |     1
+runner-1  | (6 rows)
+runner-1  | 
+runner-1  | === 1) UPDATE: pendientes vencidas -> rechazada
+runner-1  | UPDATE 2
+runner-1  | === 2) INSERT ... SELECT: copia al historico las resueltas antes del corte
+runner-1  | INSERT 0 6
+runner-1  | === 3) DELETE con subconsulta: quita de la tabla activa lo que ya esta archivado
+runner-1  | DELETE 6
+runner-1  | === DESPUES
+runner-1  |  activas | historico | total 
+runner-1  | ---------+-----------+-------
+runner-1  |        4 |         6 |    10
+runner-1  | (1 row)
+runner-1  | 
+runner-1  | === VERIFICACION: ningun renglon perdido ni duplicado
+runner-1  | DO
+runner-1  | psql:edicion/2.4-archivar-solicitudes.sql:74: NOTICE:  OK: 10 renglones antes = 10 despues; 0 duplicados
+runner-1  | COMMIT
+runner-1  | 
+runner-1  | == TODO TERMINO SIN ERRORES
+
+[Krunner-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container practica3-git-runner-1 Stopping 
+ Container practica3-git-runner-1 Stopped 
+ Container practica3-git-db-1 Stopping 
+db-1      | 2026-12-11 00:06:20.805 UTC [1] LOG:  received fast shutdown request
+db-1      | 2026-12-11 00:06:20.808 UTC [1] LOG:  aborting any active transactions
+db-1      | 2026-12-11 00:06:20.811 UTC [1] LOG:  background worker "logical replication launcher" (PID 83) exited with exit code 
+1
+db-1      | 2026-12-11 00:06:20.811 UTC [78] LOG:  shutting down
+db-1      | 2026-12-11 00:06:20.813 UTC [78] LOG:  checkpoint starting: shutdown immediate
+db-1      | 2026-12-11 00:06:20.950 UTC [78] LOG:  checkpoint complete: wrote 2329 buffers (14.2%), wrote 3 SLRU buffers; 0 WAL 
+file(s) added, 0 removed, 2 recycled; write=0.055 s, sync=0.070 s, total=0.139 s; sync files=388, longest=0.004 s, average=0.001 
+s; distance=26184 kB, estimate=26184 kB; lsn=0/30F3C58, redo lsn=0/30F3C58
+db-1      | 2026-12-11 00:06:20.963 UTC [1] LOG:  database system is shut down
+ Container practica3-git-db-1 Stopped 
+
+[Kdb-1 exited with code 0
