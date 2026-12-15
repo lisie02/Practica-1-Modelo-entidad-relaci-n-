@@ -1,6 +1,6 @@
 # Contenedor de trabajo de las Practicas 1 a 8 (base local "practica1").
 # Las credenciales se leen del archivo .env en la raiz del repositorio (no se versiona).
-# Ejecutar desde la raiz:  docker compose -f entorno/compose.yml --env-file .env up -d .
+# Ejecutar desde la raiz:  docker compose -f entorno/compose.yml --env-file .env up -d 
 services:
   postgres:
     image: postgres:18
